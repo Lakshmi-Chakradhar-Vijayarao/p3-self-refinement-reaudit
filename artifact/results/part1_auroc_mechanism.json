@@ -1,0 +1,99 @@
+{
+  "qwen": {
+    "n": 2500,
+    "rouge": {
+      "wrong_rate_s3": 0.98,
+      "late_norm_s3_auroc": 0.5358367346938776,
+      "early_3feat_auroc": 0.5700408163265306,
+      "early_5feat_auroc": 0.5900816326530611,
+      "length_only_auroc": 0.7442448979591837,
+      "early_5feat_length_residualised_auroc": 0.6184081632653061,
+      "early_5feat_plus_length_auroc": 0.7379183673469387,
+      "step3_chars_vs_label_auroc": 0.6556448979591837,
+      "probe_beyond_length": {
+        "auroc_length_only": 0.7393714285714285,
+        "auroc_length_plus_probe": 0.7444571428571429,
+        "delta": 0.005085714285714471,
+        "delta_ci95": [
+          -0.04026175115192774,
+          0.04791933044269473
+        ],
+        "p_delta_le_0": 0.4165
+      }
+    },
+    "corrected": {
+      "wrong_rate_s3": 0.7048,
+      "late_norm_s3_auroc": 0.5026800380730976,
+      "early_3feat_auroc": 0.506948035050271,
+      "early_5feat_auroc": 0.5138907731197037,
+      "length_only_auroc": 0.5172345298388652,
+      "early_5feat_length_residualised_auroc": 0.5070750408139116,
+      "early_5feat_plus_length_auroc": 0.5168982693245391,
+      "step3_chars_vs_label_auroc": 0.4948617916939669,
+      "probe_beyond_length": {
+        "auroc_length_only": 0.5233297650797166,
+        "auroc_length_plus_probe": 0.5226914783336255,
+        "delta": -0.0006382867460911212,
+        "delta_ci95": [
+          -0.014468580795905442,
+          0.011910660919676807
+        ],
+        "p_delta_le_0": 0.546
+      }
+    },
+    "norm_length_spearman": {
+      "norm_s1~chars_s1": 0.39905371087753133,
+      "norm_s2~chars_s2": 0.14170030746123746,
+      "norm_s3~chars_s3": 0.3750089894688482
+    }
+  },
+  "mistral": {
+    "n": 1200,
+    "rouge": {
+      "wrong_rate_s3": 0.8416666666666667,
+      "late_norm_s3_auroc": 0.5665190203230848,
+      "early_3feat_auroc": 0.6186555497655029,
+      "early_5feat_auroc": 0.6177957269411152,
+      "length_only_auroc": 0.7484497133923919,
+      "early_5feat_length_residualised_auroc": 0.5320218863991663,
+      "early_5feat_plus_length_auroc": 0.7563574778530484,
+      "step3_chars_vs_label_auroc": 0.7501328817092235,
+      "probe_beyond_length": {
+        "auroc_length_only": 0.749744658676394,
+        "auroc_length_plus_probe": 0.7579155810317875,
+        "delta": 0.008170922355393517,
+        "delta_ci95": [
+          -0.0016335250845875143,
+          0.01849113951805715
+        ],
+        "p_delta_le_0": 0.0535
+      }
+    },
+    "corrected": {
+      "wrong_rate_s3": 0.5341666666666667,
+      "late_norm_s3_auroc": 0.5188192634209168,
+      "early_3feat_auroc": 0.5272531554213058,
+      "early_5feat_auroc": 0.5127393242105269,
+      "length_only_auroc": 0.5378812703315338,
+      "early_5feat_length_residualised_auroc": 0.5189284192440987,
+      "early_5feat_plus_length_auroc": 0.5301488128364037,
+      "step3_chars_vs_label_auroc": 0.5470614173404146,
+      "probe_beyond_length": {
+        "auroc_length_only": 0.5310993835102241,
+        "auroc_length_plus_probe": 0.5242312018062119,
+        "delta": -0.006868181704012266,
+        "delta_ci95": [
+          -0.026107100220925,
+          0.012788571437718122
+        ],
+        "p_delta_le_0": 0.7305
+      }
+    },
+    "norm_length_spearman": {
+      "norm_s1~chars_s1": 0.4491119883710658,
+      "norm_s2~chars_s2": 0.43017241705358644,
+      "norm_s3~chars_s3": 0.31802768605804926
+    }
+  },
+  "pilot_note": "The submitted paper's 0.610-0.662 is the March pilot (n=600, fail-chain/results/logs/cascade_prediction.json), not these runs."
+}

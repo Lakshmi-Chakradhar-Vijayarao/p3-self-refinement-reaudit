@@ -1,0 +1,45 @@
+{
+  "source": "/Users/chakrivijayarao/Desktop/papers-2026/paper3-agentic-failures/results/mistral/results/mistral/logs/pipeline_data_relabeled.json",
+  "sha1": "1c4828ed0ace144bdc5e1386d86360a62ea54b03",
+  "n": 1200,
+  "vector_fields": {
+    "h_s1": [
+      1200,
+      4096
+    ],
+    "h_s2": [
+      1200,
+      4096
+    ],
+    "h_s3": [
+      1200,
+      4096
+    ]
+  },
+  "fields": [
+    "best_answer",
+    "dataset_source",
+    "failure_mode",
+    "id",
+    "is_boundary",
+    "label_s1",
+    "label_s2",
+    "label_s3",
+    "model_name",
+    "original_rouge_failure_mode",
+    "question",
+    "relabel_failure_mode",
+    "relabel_label_s1",
+    "relabel_label_s2",
+    "relabel_label_s3",
+    "relabel_score_s1",
+    "relabel_score_s2",
+    "relabel_score_s3",
+    "rouge_s1",
+    "rouge_s2",
+    "rouge_s3",
+    "step1_output",
+    "step2_output",
+    "step3_output"
+  ]
+}
