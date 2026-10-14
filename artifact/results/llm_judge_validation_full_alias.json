@@ -1,0 +1,46 @@
+{
+  "qwen": {
+    "n_sampled": 150,
+    "n_scored": 150,
+    "n_ambiguous": 0,
+    "n_single_ref_fallback": 90,
+    "agreement": 0.78,
+    "cohen_kappa": 0.4105739461776613,
+    "confusion_matrix": [
+      [
+        97,
+        9
+      ],
+      [
+        24,
+        20
+      ]
+    ],
+    "surface_correct_judge_hallucinated": 24,
+    "surface_hallucinated_judge_correct": 9,
+    "surface_hall_rate": 0.7066666666666667,
+    "judge_hall_rate": 0.8066666666666666
+  },
+  "mistral": {
+    "n_sampled": 100,
+    "n_scored": 100,
+    "n_ambiguous": 0,
+    "n_single_ref_fallback": 29,
+    "agreement": 0.59,
+    "cohen_kappa": 0.15359207266721708,
+    "confusion_matrix": [
+      [
+        44,
+        9
+      ],
+      [
+        32,
+        15
+      ]
+    ],
+    "surface_correct_judge_hallucinated": 32,
+    "surface_hallucinated_judge_correct": 9,
+    "surface_hall_rate": 0.53,
+    "judge_hall_rate": 0.76
+  }
+}

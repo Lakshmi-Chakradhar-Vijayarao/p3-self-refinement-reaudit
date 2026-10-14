@@ -1,0 +1,672 @@
+{
+  "qwen": {
+    "analysis1_difficulty_proxy": {
+      "model": "qwen",
+      "pooled_proxy_vs_step1_correctness": {
+        "word_count": {
+          "pointbiserial_r": -0.04078493133811905,
+          "p_value": 0.04144253249507108,
+          "mean_if_correct": 9.362258953168045,
+          "mean_if_wrong": 9.68489289740699
+        },
+        "char_count": {
+          "pointbiserial_r": -0.03291684939347908,
+          "p_value": 0.09987390562784589,
+          "mean_if_correct": 50.0,
+          "mean_if_wrong": 51.61273957158963
+        },
+        "flesch_kincaid_grade": {
+          "pointbiserial_r": 0.03418572924393611,
+          "p_value": 0.0874637127360724,
+          "mean_if_correct": 4.822201813249425,
+          "mean_if_wrong": 4.575743835552045
+        },
+        "entity_count": {
+          "pointbiserial_r": 0.003808193669956498,
+          "p_value": 0.8490621851477983,
+          "mean_if_correct": 0.3953168044077135,
+          "mean_if_wrong": 0.38613303269447574
+        }
+      },
+      "baseline_hidden_only_auroc_in_subset": {
+        "auroc": 0.5819785812152224,
+        "std": 0.058043710213594786,
+        "n_splits": 5,
+        "n_subset": 726
+      },
+      "within_step1_correct_subset": {
+        "word_count": {
+          "pointbiserial_r_vs_wrong_s3_in_subset": -0.020013386897015307,
+          "p_value": 0.5903194436164518,
+          "proxy_only_auroc_in_subset": 0.46786404943656856,
+          "proxy_only_auroc_std": 0.08598646083497695,
+          "median_split_stratified_hidden_probe": {
+            "low_proxy": {
+              "n": 486,
+              "auroc": 0.5892424242424241,
+              "std": 0.059397804450616855,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.09465020576131687
+            },
+            "high_proxy": {
+              "n": 240,
+              "auroc": 0.571421188630491,
+              "std": 0.06285766985699298,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.11666666666666667
+            }
+          }
+        },
+        "char_count": {
+          "pointbiserial_r_vs_wrong_s3_in_subset": 0.005267967363957371,
+          "p_value": 0.8873181196300806,
+          "proxy_only_auroc_in_subset": 0.3975824735061376,
+          "proxy_only_auroc_std": 0.0694110783900038,
+          "median_split_stratified_hidden_probe": {
+            "low_proxy": {
+              "n": 375,
+              "auroc": 0.5605733956480226,
+              "std": 0.04771518121506659,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.10933333333333334
+            },
+            "high_proxy": {
+              "n": 351,
+              "auroc": 0.4976580215419501,
+              "std": 0.037702802004160284,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.09401709401709402
+            }
+          }
+        },
+        "flesch_kincaid_grade": {
+          "pointbiserial_r_vs_wrong_s3_in_subset": -0.07477626081220545,
+          "p_value": 0.04399386968878659,
+          "proxy_only_auroc_in_subset": 0.5608828677683639,
+          "proxy_only_auroc_std": 0.06206530236769057,
+          "median_split_stratified_hidden_probe": {
+            "low_proxy": {
+              "n": 364,
+              "auroc": 0.6676221955128205,
+              "std": 0.11113233407789035,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.11538461538461539
+            },
+            "high_proxy": {
+              "n": 362,
+              "auroc": 0.5669552669552671,
+              "std": 0.11366638784285585,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.08839779005524862
+            }
+          }
+        },
+        "entity_count": {
+          "pointbiserial_r_vs_wrong_s3_in_subset": 0.13422609195895854,
+          "p_value": 0.0002869195475975073,
+          "proxy_only_auroc_in_subset": 0.6433252243939267,
+          "proxy_only_auroc_std": 0.07456956614554144,
+          "median_split_stratified_hidden_probe": {
+            "low_proxy": {
+              "n": 577,
+              "auroc": 0.5654397220986006,
+              "std": 0.07183153748347192,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.06759098786828423
+            },
+            "high_proxy": {
+              "n": 149,
+              "auroc": 0.4832862789384528,
+              "std": 0.1579155542392463,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.2348993288590604
+            }
+          }
+        }
+      },
+      "joint_hidden_plus_all_proxies_auroc_in_subset_NOTE_PCA_fit_on_full_subset": {
+        "auroc": 0.6134347789614967,
+        "std": 0.1028854020836563
+      }
+    },
+    "analysis2_multiseed_cv": {
+      "model": "qwen",
+      "fold_seeds_tested": [
+        42,
+        0,
+        1,
+        7,
+        123
+      ],
+      "pooled_full_vector_probe": {
+        "per_seed": {
+          "42": {
+            "auroc": 0.6169483578541147,
+            "std": 0.03214369510806115,
+            "n_splits": 5
+          },
+          "0": {
+            "auroc": 0.609774494836843,
+            "std": 0.02885336969003501,
+            "n_splits": 5
+          },
+          "1": {
+            "auroc": 0.6122779469558355,
+            "std": 0.021522364121360583,
+            "n_splits": 5
+          },
+          "7": {
+            "auroc": 0.6138471469555797,
+            "std": 0.010679817726552937,
+            "n_splits": 5
+          },
+          "123": {
+            "auroc": 0.6143846239373101,
+            "std": 0.009504647099816976,
+            "n_splits": 5
+          }
+        },
+        "mean": 0.6134465141079366,
+        "std_across_seeds": 0.0023728776230339923,
+        "min": 0.609774494836843,
+        "max": 0.6169483578541147,
+        "range": 0.007173863017271742,
+        "paper_reported_at_seed42": 0.6169
+      },
+      "step1_correct_restricted_probe": {
+        "per_seed": {
+          "42": {
+            "auroc": 0.5819785812152224,
+            "std": 0.058043710213594786,
+            "n_splits": 5
+          },
+          "0": {
+            "auroc": 0.6204958197019266,
+            "std": 0.03111853469786404,
+            "n_splits": 5
+          },
+          "1": {
+            "auroc": 0.5975818583452172,
+            "std": 0.07190154801340048,
+            "n_splits": 5
+          },
+          "7": {
+            "auroc": 0.6236314626848978,
+            "std": 0.0815022428506973,
+            "n_splits": 5
+          },
+          "123": {
+            "auroc": 0.5886107988703408,
+            "std": 0.10140512142619258,
+            "n_splits": 5
+          }
+        },
+        "mean": 0.6024597041635209,
+        "std_across_seeds": 0.016784557053864405,
+        "min": 0.5819785812152224,
+        "max": 0.6236314626848978,
+        "range": 0.041652881469675385,
+        "paper_reported_at_seed42": 0.5819785812152224,
+        "all_seeds_above_chance": true,
+        "all_seeds_below_chance": false
+      }
+    },
+    "analysis3_length_confound": {
+      "model": "qwen",
+      "pooled_length_only_auroc": {
+        "auroc": 0.5192644192789629,
+        "std": 0.03736590077686601,
+        "n_splits": 5
+      },
+      "pooled_full_vector_probe_auroc_for_comparison": 0.6169,
+      "length_feature_correlations_with_wrong_s3": {
+        "step1_char_len": {
+          "pointbiserial_r_vs_wrong_s3": 0.020481054967929593,
+          "p_value": 0.30600157923265614
+        },
+        "step1_word_len": {
+          "pointbiserial_r_vs_wrong_s3": 0.029828856897521933,
+          "p_value": 0.13595395641424315
+        },
+        "step2_char_len": {
+          "pointbiserial_r_vs_wrong_s3": -0.0092665030826892,
+          "p_value": 0.6432902671823086
+        },
+        "step2_word_len": {
+          "pointbiserial_r_vs_wrong_s3": 0.008483153720598949,
+          "p_value": 0.6715999546647756
+        }
+      },
+      "restricted_step1_correct_length_only_auroc": {
+        "auroc": 0.6136125045438021,
+        "std": 0.025049520834085213,
+        "n_splits": 5,
+        "n": 726
+      },
+      "restricted_full_vector_probe_auroc_for_comparison": 0.5819785812152224
+    },
+    "analysis4a_restricted_cross_source_transfer": {
+      "n_subset": 726,
+      "sources_present": [
+        "nq_open",
+        "truthfulqa"
+      ],
+      "train_nq_open": {
+        "n_train": 461,
+        "n_test": 265,
+        "transfer_auroc": 0.5399008885850991
+      },
+      "train_truthfulqa": {
+        "n_train": 265,
+        "n_test": 461,
+        "transfer_auroc": 0.3403561575119137
+      },
+      "pooled_population_transfer_for_comparison": {
+        "train_nq_open": 0.544779196594839,
+        "train_truthfulqa": 0.5357294358791551
+      }
+    }
+  },
+  "mistral": {
+    "analysis1_difficulty_proxy": {
+      "model": "mistral",
+      "pooled_proxy_vs_step1_correctness": {
+        "word_count": {
+          "pointbiserial_r": -0.1428406395714691,
+          "p_value": 6.747769263833337e-07,
+          "mean_if_correct": 9.387640449438202,
+          "mean_if_wrong": 10.783783783783784
+        },
+        "char_count": {
+          "pointbiserial_r": -0.14700658196273106,
+          "p_value": 3.1380222221822817e-07,
+          "mean_if_correct": 50.644194756554306,
+          "mean_if_wrong": 59.41891891891892
+        },
+        "flesch_kincaid_grade": {
+          "pointbiserial_r": -0.03868460785635517,
+          "p_value": 0.18051246601836823,
+          "mean_if_correct": 4.796963385410724,
+          "mean_if_wrong": 5.0606777390045
+        },
+        "entity_count": {
+          "pointbiserial_r": -0.04858576138310689,
+          "p_value": 0.09251074528139466,
+          "mean_if_correct": 0.7303370786516854,
+          "mean_if_wrong": 0.8738738738738738
+        }
+      },
+      "baseline_hidden_only_auroc_in_subset": {
+        "auroc": 0.4893475572047,
+        "std": 0.06396884816053458,
+        "n_splits": 5,
+        "n_subset": 534
+      },
+      "within_step1_correct_subset": {
+        "word_count": {
+          "pointbiserial_r_vs_wrong_s3_in_subset": 0.06969592509467787,
+          "p_value": 0.10767173926675731,
+          "proxy_only_auroc_in_subset": 0.5199726860441146,
+          "proxy_only_auroc_std": 0.09071439201687796,
+          "median_split_stratified_hidden_probe": {
+            "low_proxy": {
+              "n": 337,
+              "auroc": 0.36692268305171527,
+              "std": 0.15910473287118576,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.07418397626112759
+            },
+            "high_proxy": {
+              "n": 197,
+              "auroc": 0.6407804232804233,
+              "std": 0.13320506186088044,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.09137055837563451
+            }
+          }
+        },
+        "char_count": {
+          "pointbiserial_r_vs_wrong_s3_in_subset": 0.048636510096778766,
+          "p_value": 0.26188616237769,
+          "proxy_only_auroc_in_subset": 0.45764790764790764,
+          "proxy_only_auroc_std": 0.10698106519319776,
+          "median_split_stratified_hidden_probe": {
+            "low_proxy": {
+              "n": 271,
+              "auroc": 0.4857795918367347,
+              "std": 0.08886352887348328,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.08856088560885608
+            },
+            "high_proxy": {
+              "n": 263,
+              "auroc": 0.6210884353741497,
+              "std": 0.14391172138901387,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.07224334600760456
+            }
+          }
+        },
+        "flesch_kincaid_grade": {
+          "pointbiserial_r_vs_wrong_s3_in_subset": -0.041908852159372616,
+          "p_value": 0.3337422882869395,
+          "proxy_only_auroc_in_subset": 0.54328231292517,
+          "proxy_only_auroc_std": 0.16298993374458579,
+          "median_split_stratified_hidden_probe": {
+            "low_proxy": {
+              "n": 275,
+              "auroc": 0.4565019607843137,
+              "std": 0.14315965314951173,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.08727272727272728
+            },
+            "high_proxy": {
+              "n": 259,
+              "auroc": 0.5753472222222222,
+              "std": 0.1427442337919967,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.07335907335907337
+            }
+          }
+        },
+        "entity_count": {
+          "pointbiserial_r_vs_wrong_s3_in_subset": 0.05644655188450931,
+          "p_value": 0.192788685280446,
+          "proxy_only_auroc_in_subset": 0.5465831787260358,
+          "proxy_only_auroc_std": 0.0872930722286263,
+          "median_split_stratified_hidden_probe": {
+            "low_proxy": {
+              "n": 339,
+              "auroc": 0.4928571428571429,
+              "std": 0.13456161382932252,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.07079646017699115
+            },
+            "high_proxy": {
+              "n": 195,
+              "auroc": 0.48920634920634914,
+              "std": 0.08521695815486525,
+              "n_splits": 5,
+              "wrong_s3_rate": 0.09743589743589744
+            }
+          }
+        }
+      },
+      "joint_hidden_plus_all_proxies_auroc_in_subset_NOTE_PCA_fit_on_full_subset": {
+        "auroc": 0.6225752422180995,
+        "std": 0.08343056049171237
+      }
+    },
+    "analysis2_multiseed_cv": {
+      "model": "mistral",
+      "fold_seeds_tested": [
+        42,
+        0,
+        1,
+        7,
+        123
+      ],
+      "pooled_full_vector_probe": {
+        "per_seed": {
+          "42": {
+            "auroc": 0.5659847262908673,
+            "std": 0.028248659044283152,
+            "n_splits": 5
+          },
+          "0": {
+            "auroc": 0.5575097931974748,
+            "std": 0.043672619403273,
+            "n_splits": 5
+          },
+          "1": {
+            "auroc": 0.56799416831439,
+            "std": 0.01741261761452021,
+            "n_splits": 5
+          },
+          "7": {
+            "auroc": 0.5663047686780426,
+            "std": 0.025037743370616476,
+            "n_splits": 5
+          },
+          "123": {
+            "auroc": 0.5603885914569054,
+            "std": 0.0401871095517461,
+            "n_splits": 5
+          }
+        },
+        "mean": 0.563636409587536,
+        "std_across_seeds": 0.003992706943844596,
+        "min": 0.5575097931974748,
+        "max": 0.56799416831439,
+        "range": 0.010484375116915134,
+        "paper_reported_at_seed42": 0.566
+      },
+      "step1_correct_restricted_probe": {
+        "per_seed": {
+          "42": {
+            "auroc": 0.4893475572047,
+            "std": 0.06396884816053458,
+            "n_splits": 5
+          },
+          "0": {
+            "auroc": 0.520926097711812,
+            "std": 0.05352255041698341,
+            "n_splits": 5
+          },
+          "1": {
+            "auroc": 0.49228767264481554,
+            "std": 0.09215509715373724,
+            "n_splits": 5
+          },
+          "7": {
+            "auroc": 0.4550865800865801,
+            "std": 0.11085264163284653,
+            "n_splits": 5
+          },
+          "123": {
+            "auroc": 0.49856472892187176,
+            "std": 0.02656643434962826,
+            "n_splits": 5
+          }
+        },
+        "mean": 0.4912425273139559,
+        "std_across_seeds": 0.02119747507764931,
+        "min": 0.4550865800865801,
+        "max": 0.520926097711812,
+        "range": 0.06583951762523188,
+        "paper_reported_at_seed42": 0.4893475572047,
+        "all_seeds_above_chance": false,
+        "all_seeds_below_chance": false
+      }
+    },
+    "analysis3_length_confound": {
+      "model": "mistral",
+      "pooled_length_only_auroc": {
+        "auroc": 0.4991482336390585,
+        "std": 0.032796053668761205,
+        "n_splits": 5
+      },
+      "pooled_full_vector_probe_auroc_for_comparison": 0.566,
+      "length_feature_correlations_with_wrong_s3": {
+        "step1_char_len": {
+          "pointbiserial_r_vs_wrong_s3": 0.01582261092269697,
+          "p_value": 0.5839841890591903
+        },
+        "step1_word_len": {
+          "pointbiserial_r_vs_wrong_s3": 0.02151712359083533,
+          "p_value": 0.4564625117282299
+        },
+        "step2_char_len": {
+          "pointbiserial_r_vs_wrong_s3": 0.035199252242670655,
+          "p_value": 0.22305503308027028
+        },
+        "step2_word_len": {
+          "pointbiserial_r_vs_wrong_s3": 0.0375575250876043,
+          "p_value": 0.19355516801074016
+        }
+      },
+      "restricted_step1_correct_length_only_auroc": {
+        "auroc": 0.5259379509379509,
+        "std": 0.045590822134831156,
+        "n_splits": 5,
+        "n": 534
+      },
+      "restricted_full_vector_probe_auroc_for_comparison": 0.4893475572047
+    },
+    "analysis4a_restricted_cross_source_transfer": {
+      "n_subset": 534,
+      "sources_present": [
+        "nq_open",
+        "truthfulqa"
+      ],
+      "train_nq_open": {
+        "n_train": 172,
+        "n_test": 362,
+        "transfer_auroc": 0.48687482730035925
+      },
+      "train_truthfulqa": {
+        "n_train": 362,
+        "n_test": 172,
+        "transfer_auroc": 0.3290123456790124
+      },
+      "pooled_population_transfer_for_comparison": {
+        "train_nq_open": 0.46879951980792317,
+        "train_truthfulqa": 0.5113107119095143
+      }
+    }
+  },
+  "analysis4b_mde_power": {
+    "mistral_context_ablation_fisher": {
+      "n_per_arm": 120,
+      "baseline_p": 0.016666666666666666,
+      "alpha": 0.05,
+      "power_target": 0.8,
+      "normal_approx_cohens_h_min": 0.3616826868158153,
+      "normal_approx_mde_p2_higher_direction": 0.09323638503857992,
+      "normal_approx_mde_p2_lower_direction": 0.0026376409029538477,
+      "normal_approx_mde_pp_gap": 7.656971837191326,
+      "monte_carlo_power_curve_fisher_exact": {
+        "0.02667": 0.0188,
+        "0.03667": 0.0644,
+        "0.04667": 0.141,
+        "0.05667": 0.2502,
+        "0.06667": 0.3598,
+        "0.07667": 0.4902,
+        "0.08667": 0.5956,
+        "0.09667": 0.713,
+        "0.10667": 0.7922,
+        "0.11667": 0.8588,
+        "0.12667": 0.9008,
+        "0.13667": 0.942,
+        "0.14667": 0.9692,
+        "0.15667": 0.979,
+        "0.16667": 0.991,
+        "0.17667": 0.9928,
+        "0.18667": 0.9964,
+        "0.19667": 0.9982,
+        "0.20667": 0.9992,
+        "0.21667": 0.9992,
+        "0.22667": 1.0,
+        "0.23667": 1.0,
+        "0.24667": 1.0,
+        "0.25667": 1.0,
+        "0.26667": 1.0,
+        "0.27667": 1.0,
+        "0.28667": 1.0,
+        "0.29667": 1.0,
+        "0.30667": 1.0
+      },
+      "monte_carlo_mde_p2_at_80pct_power_min_tested": 0.11667,
+      "monte_carlo_trials_per_point": 5000
+    },
+    "mistral_context_ablation_observed": {
+      "n_per_arm": 120,
+      "standard_amplified": "2/120 (1.67%)",
+      "context_free_amplified": "7/120 (5.83%)",
+      "observed_fisher_p": 0.171,
+      "observed_pp_gap": 4.166666666666667
+    },
+    "qwen_causal_steering_n50_mcnemar": {
+      "n_pairs": 50,
+      "alpha": 0.05,
+      "power_target": 0.8,
+      "min_discordant_pairs_for_ANY_significance_at_perfect_skew": 6,
+      "note_exact": "With fewer than 6 discordant pairs, McNemar's exact test CANNOT reach p<0.05 no matter how skewed the split (2*(0.5)^n is the minimum achievable two-sided p at perfect skew).",
+      "power_by_discordance_rate_and_skew_psi": {
+        "0.03": {
+          "0.6": 0.0004,
+          "0.7": 0.0004,
+          "0.8": 0.0024,
+          "0.9": 0.0016,
+          "0.95": 0.0028,
+          "1.0": 0.0044
+        },
+        "0.06": {
+          "0.6": 0.0038,
+          "0.7": 0.008,
+          "0.8": 0.0204,
+          "0.9": 0.0408,
+          "0.95": 0.0516,
+          "1.0": 0.0756
+        },
+        "0.1": {
+          "0.6": 0.0166,
+          "0.7": 0.0448,
+          "0.8": 0.093,
+          "0.9": 0.198,
+          "0.95": 0.2868,
+          "1.0": 0.389
+        },
+        "0.2": {
+          "0.6": 0.0502,
+          "0.7": 0.1462,
+          "0.8": 0.3612,
+          "0.9": 0.6716,
+          "0.95": 0.8286,
+          "1.0": 0.9526
+        },
+        "0.3": {
+          "0.6": 0.0816,
+          "0.7": 0.2646,
+          "0.8": 0.587,
+          "0.9": 0.8914,
+          "0.95": 0.9706,
+          "1.0": 0.9994
+        }
+      },
+      "interpretation": "psi = P(a discordant pair favors the arm with more discordant pairs); psi=0.5 is the null. Rows = assumed total discordance rate at n_pairs; columns = assumed true skew. Cell = Monte Carlo power (20000 draws)."
+    },
+    "qwen_causal_steering_n50_observed": {
+      "n": 50,
+      "mcnemar_b_found_only": 0,
+      "mcnemar_c_random_only": 3,
+      "n_discordant": 3,
+      "observed_mcnemar_p": 0.25,
+      "cross_check": "binomtest(k=0, n=3, p=0.5, two-sided) = 0.2500 -- matches paper's reported 0.25 exactly."
+    },
+    "qwen_causal_steering_n200_observed_for_context": {
+      "n": 200,
+      "mcnemar_b_found_only": 2,
+      "mcnemar_c_random_only": 4,
+      "n_discordant": 6,
+      "observed_mcnemar_p": 0.6875,
+      "note": "6 discordant pairs is exactly the minimum this script derives below (min_discordant_pairs_for_ANY_significance_at_perfect_skew) for reaching p<0.05 -- but the observed split (2 vs 4) is far from that perfect 0-6 skew, hence still null."
+    }
+  },
+  "known_caveats_and_methodology_notes": {
+    "entity_count_proxy_is_confounded_with_dataset_source": {
+      "finding": "entity_count (capitalized-token heuristic) is essentially a deterministic encoding of dataset_source in this data: mean entity_count = 0.000 for ALL nq_open questions (both models, within the step-1-correct subset) vs ~1.08 for truthfulqa questions. This is not a coincidence of the subset -- nq_open questions in this pool are short factual queries with no capitalized proper-noun tokens after the sentence-initial word, while truthfulqa questions frequently reference named things.",
+      "implication": "entity_count therefore should NOT be read as an independent, non-circular difficulty proxy -- its apparent predictive power (proxy-only AUROC=0.6433 for Qwen within the step-1-correct subset, exceeding the hidden-state probe 0.582) is very likely substantially a restatement of the already-known dataset-source effect (see cross-source transfer results), not new information about textual difficulty per se.",
+      "which_proxies_ARE_reasonably_independent_of_source": "word_count and char_count are NOT strongly source-separated (Qwen subset: nq_open mean word_count=9.23 vs truthfulqa=9.59 -- a small gap), making them the more defensible independent difficulty proxies of the four tested, consistent with the task instruction to prefer length/readability over an entity heuristic when a corpus-free proxy is needed."
+    },
+    "joint_hidden_plus_proxy_model_uses_subset_fit_PCA_not_per_fold": {
+      "finding": "The joint_hidden_plus_all_proxies_auroc_in_subset diagnostic fits StandardScaler+PCA on the FULL step-1-correct subset once, then only cross-validates the final LogisticRegression -- unlike every other AUROC in this file, which fits scaler+PCA+classifier fresh inside each CV fold (matching 05/06_*.py exactly). This introduces a mild PCA-leakage risk (test-fold examples inform the PCA basis).",
+      "evidence_this_matters": "For Mistral this diagnostic jumps to AUROC=0.6226 from a properly-cross-validated hidden-only baseline of 0.489 (chance) after adding just 4 crude length/entity features -- a jump implausibly large to attribute to 4 weak scalar features alone, and consistent with leakage inflation rather than a genuine finding.",
+      "recommendation": "Do not cite the joint-model numbers as evidence of proxy value-add; they are a rough diagnostic only. The properly cross-validated proxy-ONLY classifiers (fit inside each CV fold) are the reliable numbers for that question."
+    },
+    "restricted_cross_source_transfer_small_n_caveat": {
+      "finding": "The step-1-correct-restricted cross-source transfer trains on as few as n=172 (Mistral, truthfulqa-only) or n=265 (Qwen, truthfulqa-only) examples with a PCA(100) reduction -- a train-set-to-component ratio (1.7:1 to 2.7:1) at real risk of overfitting.",
+      "implication": "The below-chance transfer AUROCs observed when training on truthfulqa and testing on nq_open (0.340 Qwen, 0.329 Mistral) should be read as evidence of poor/non-existent transfer, not necessarily as evidence of a genuine anti-correlated signal -- at this train-set size, a below-chance held-out AUROC is also consistent with an overfit, noisy direction that happens to rank-reverse out-of-sample."
+    }
+  }
+}

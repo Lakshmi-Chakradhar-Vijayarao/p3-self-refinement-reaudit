@@ -1,0 +1,32 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "target_layer": 32,
+  "n_train_direction_fit": 526,
+  "n_test": 200,
+  "results_per_alpha": [
+    {
+      "alpha": 15.0,
+      "n_valid": 200,
+      "found_correct_rate": 0.925,
+      "random_correct_rate": 0.935,
+      "mcnemar_b_found_only": 2,
+      "mcnemar_c_random_only": 4,
+      "mcnemar_p": 0.6875,
+      "manipulation_check_mean_divergence_found": 0.12129240968154884,
+      "manipulation_check_mean_divergence_random": 0.09803276790687286
+    },
+    {
+      "alpha": 30.0,
+      "n_valid": 200,
+      "found_correct_rate": 0.92,
+      "random_correct_rate": 0.925,
+      "mcnemar_b_found_only": 4,
+      "mcnemar_c_random_only": 5,
+      "mcnemar_p": 1.0,
+      "manipulation_check_mean_divergence_found": 0.18025521192749167,
+      "manipulation_check_mean_divergence_random": 0.15139873746273066
+    }
+  ],
+  "manipulation_check_overall_mean_divergence_found": 0.15077381080452024,
+  "manipulation_check_overall_mean_divergence_random": 0.12471575268480177
+}
