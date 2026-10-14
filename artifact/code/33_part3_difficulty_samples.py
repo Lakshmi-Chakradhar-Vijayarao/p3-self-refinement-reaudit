@@ -31,9 +31,9 @@ Answer:"""
 
 
 def build_question_pool(n_target):              # verbatim logic of code/01
-    tqa = load_dataset("truthful_qa", "generation", split="validation")
+    tqa = load_dataset("truthfulqa/truthful_qa", "generation", split="validation")
     pool = [{"question": x["question"], "source": "truthfulqa"} for x in tqa]
-    nq = load_dataset("nq_open", split="train").shuffle(seed=42).select(range(n_target - len(pool)))
+    nq = load_dataset("google-research-datasets/nq_open", split="train").shuffle(seed=42).select(range(n_target - len(pool)))
     pool += [{"question": x["question"], "source": "nq_open"} for x in nq]
     return pool[:n_target]
 
