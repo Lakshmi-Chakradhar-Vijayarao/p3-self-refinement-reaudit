@@ -1,0 +1,92 @@
+{
+ "prereg": "PREREG_PART3.md @ 2f97378",
+ "population": "nq_open",
+ "qwen": {
+  "n": 1683,
+  "wrong_rate_s3": 0.7278669043374926,
+  "probe_auroc_overall": 0.6317066215132341,
+  "difficulty_auroc_overall": 0.9740263791105962,
+  "d_distribution": {
+   "0.0": 973,
+   "0.1": 111,
+   "0.2": 62,
+   "0.3": 57,
+   "0.4": 38,
+   "0.5": 39,
+   "0.6": 41,
+   "0.7": 34,
+   "0.8": 40,
+   "0.9": 47,
+   "1.0": 241
+  },
+  "within_stratum_auroc_T": 0.5261570283547359,
+  "n_within_stratum_pairs": 11603,
+  "T_boot_ci95": [
+   0.3850593605846818,
+   0.6535318017523457
+  ],
+  "perm_B": 1000,
+  "perm_null_mean": 0.4982362320089632,
+  "perm_null_q95": 0.6049642333879169,
+  "p_perm_one_sided": 0.33666333666333664,
+  "lr_test": {
+   "lr_stat": 0.3137776005947899,
+   "p": 0.5753712972105669,
+   "probe_coef": -0.07491133176986184,
+   "probe_se": 0.1326426317502485
+  },
+  "per_stratum": {},
+  "step1_correct_subset_auroc": 0.4907198394783045,
+  "sensitivity": {
+   "k5_T": 0.4749214430611352,
+   "agree_greedy_T": 0.6844649317887609,
+   "cross_model_T": 0.6446119486320492
+  },
+  "p_holm": 0.6733266733266733,
+  "verdict": "NO EVIDENCE THE PROBE ADDS INFORMATION BEYOND DIFFICULTY"
+ },
+ "mistral": {
+  "n": 383,
+  "wrong_rate_s3": 0.5639686684073107,
+  "probe_auroc_overall": 0.5523120425815036,
+  "difficulty_auroc_overall": 0.9611748724772677,
+  "d_distribution": {
+   "0.0": 155,
+   "0.1": 22,
+   "0.2": 13,
+   "0.3": 12,
+   "0.4": 8,
+   "0.5": 6,
+   "0.6": 13,
+   "0.7": 12,
+   "0.8": 19,
+   "0.9": 20,
+   "1.0": 103
+  },
+  "within_stratum_auroc_T": 0.44362969752520626,
+  "n_within_stratum_pairs": 1091,
+  "T_boot_ci95": [
+   0.2941080479189065,
+   0.6046289595133207
+  ],
+  "perm_B": 1000,
+  "perm_null_mean": 0.502346471127406,
+  "perm_null_q95": 0.6489459211732356,
+  "p_perm_one_sided": 0.7432567432567433,
+  "lr_test": {
+   "lr_stat": 1.1197194368240844,
+   "p": 0.2899788744651138,
+   "probe_coef": -0.11339845235290832,
+   "probe_se": 0.10793387148167237
+  },
+  "per_stratum": {},
+  "step1_correct_subset_auroc": 0.4222222222222223,
+  "sensitivity": {
+   "k5_T": 0.383761976802824,
+   "agree_greedy_T": 0.5704109589041096,
+   "cross_model_T": 0.53728362183755
+  },
+  "p_holm": 0.7432567432567433,
+  "verdict": "NO EVIDENCE THE PROBE ADDS INFORMATION BEYOND DIFFICULTY"
+ }
+}
