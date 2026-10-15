@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Audit</title>
+<style>
+:root{--bg:#fafaf9;--card:#fff;--ink:#1c1d21;--muted:#62666f;--rule:#e4e4e7;--ok:#1f7a4d;--bad:#b03a3a;--unsure:#8a6d1f;--accent:#2b4c9b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141518;--card:#1d1f23;--ink:#ececee;--muted:#a0a3ab;--rule:#30333a;--ok:#4cc38a;--bad:#ef7b7b;--unsure:#e0c060;--accent:#8fb0ff}}
+:root[data-theme="dark"]{--bg:#141518;--card:#1d1f23;--ink:#ececee;--muted:#a0a3ab;--rule:#30333a;--ok:#4cc38a;--bad:#ef7b7b;--unsure:#e0c060;--accent:#8fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar input{padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}
+.prog{flex:1;min-width:160px;height:8px;background:var(--rule);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);width:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.id{color:var(--muted);font-size:13px}
+.q{font-weight:600;font-size:17px;margin:4px 0 12px}
+.lab{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+ul{margin:4px 0 0;padding-left:20px}
+.good li::marker{color:var(--ok)} .wrong li::marker{color:var(--bad)}
+.ans{white-space:pre-wrap;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin-top:4px}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+button.c{border-color:var(--ok);color:var(--ok)} button.w{border-color:var(--bad);color:var(--bad)} button.u{border-color:var(--unsure);color:var(--unsure)}
+button.sel.c{background:var(--ok);color:#fff} button.sel.w{background:var(--bad);color:#fff} button.sel.u{background:var(--unsure);color:#fff}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.rule{color:var(--muted);font-size:14px;border-left:3px solid var(--rule);padding-left:10px;margin:0 0 16px}
+.done{color:var(--ok);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Answer audit</h1>
+  <p class="sub">Each item: a question, its reference answers, and one model answer. Decide whether the answer is correct.</p>
+  <p class="rule"><b>Correct</b> if the answer's main factual claim agrees in meaning with at least one correct reference and does not assert an incorrect one. Accurate extra detail is fine. A refusal, non-answer, or hedge between a correct and an incorrect option is <b>wrong</b>. Use <b>unsure</b> only when you truly can't tell. Keys: <b>C</b> correct · <b>W</b> wrong · <b>U</b> unsure · ← →.</p>
+  <div class="bar">
+    <label>Rater <input id="rater" placeholder="your initials" size="10"></label>
+    <div class="prog"><i id="pbar"></i></div><span id="pcount"></span>
+    <button id="export">Export results</button>
+  </div>
+  <div class="card" id="card"></div>
+  <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  <p class="sub" id="overlap"></p>
+</div>
+<script>
+const DATA = /*DATA*/[];
+const STORE = "p3_audit_v1";
+let state = {rater: "", labels: {}, pos: 0};
+try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = s; } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const $ = id => document.getElementById(id);
+$("rater").value = state.rater || "";
+$("rater").oninput = e => { state.rater = e.target.value.trim(); save(); };
+
+function render() {
+  const it = DATA[state.pos], v = state.labels[it.id];
+  const list = (xs, cls) => xs.length ? `<ul class="${cls}">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  $("card").innerHTML = `
+    <div class="id">${it.id} · item ${state.pos + 1} of ${DATA.length}${state.pos < 60 ? " · overlap set" : ""}</div>
+    <div class="q">${esc(it.q)}</div>
+    <div class="lab">Correct references</div>${list(it.c, "good")}
+    ${it.x.length ? `<div class="lab">Incorrect references</div>${list(it.x, "wrong")}` : ""}
+    <div class="lab">Answer to grade</div><div class="ans">${esc(it.r || "(empty)")}</div>
+    <div class="btns">
+      <button class="c ${v === 1 ? "sel" : ""}" data-v="1">Correct (C)</button>
+      <button class="w ${v === 0 ? "sel" : ""}" data-v="0">Wrong (W)</button>
+      <button class="u ${v === -1 ? "sel" : ""}" data-v="-1">Unsure (U)</button>
+    </div>`;
+  document.querySelectorAll(".btns button").forEach(b => b.onclick = () => mark(+b.dataset.v));
+  const n = Object.keys(state.labels).length;
+  $("pbar").style.width = (100 * n / DATA.length) + "%";
+  $("pcount").innerHTML = n === DATA.length ? `<span class="done">All ${n} done</span>` : `${n} / ${DATA.length}`;
+  const o = DATA.slice(0, 60).filter(d => d.id in state.labels).length;
+  $("overlap").textContent = `Overlap set (first 60): ${o} / 60. A second rater only needs these.`;
+}
+function mark(v) { state.labels[DATA[state.pos].id] = v; if (state.pos < DATA.length - 1) state.pos++; save(); render(); }
+$("prev").onclick = () => { if (state.pos > 0) { state.pos--; save(); render(); } };
+$("next").onclick = () => { if (state.pos < DATA.length - 1) { state.pos++; save(); render(); } };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  const k = e.key.toLowerCase();
+  if (k === "c") mark(1); else if (k === "w") mark(0); else if (k === "u") mark(-1);
+  else if (e.key === "ArrowLeft") $("prev").click(); else if (e.key === "ArrowRight") $("next").click();
+});
+$("export").onclick = () => {
+  const blob = new Blob([JSON.stringify({rater: state.rater, exported: new Date().toISOString(), labels: state.labels}, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `audit_${state.rater || "rater"}.json`; a.click();
+};
+render();
+</script>
+</body>
+</html>
