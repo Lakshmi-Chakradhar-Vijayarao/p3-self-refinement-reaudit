@@ -1,0 +1,92 @@
+{
+ "labels": "NQ rule; TruthfulQA judge consensus, contested pipelines dropped",
+ "B": 1000,
+ "qwen": {
+  "n_truthfulqa_kept": 583,
+  "n_truthfulqa_total": 817,
+  "truthfulqa": {
+   "n": 583,
+   "wrong_rate_s3": 0.5437392795883362,
+   "probe_auroc_overall": 0.6097341144659757,
+   "difficulty_auroc_overall": 0.971626621759446,
+   "within_stratum_T": 0.4585050029429076,
+   "n_pairs": 1699,
+   "T_boot_ci95": [
+    0.2956369602612273,
+    0.6135083638768456
+   ],
+   "perm_null_mean": 0.4982860506180106,
+   "p_perm_one_sided": 0.6873126873126874,
+   "lr_test": {
+    "lr_stat": 0.07107864404650854,
+    "p": 0.7897727018217449,
+    "probe_coef": -0.039186554284130676,
+    "probe_se": 0.1469975655319734
+   }
+  },
+  "pooled": {
+   "n": 2266,
+   "wrong_rate_s3": 0.6804942630185349,
+   "probe_auroc_overall": 0.6350993543579051,
+   "difficulty_auroc_overall": 0.9740103976324068,
+   "within_stratum_T": 0.4773718237858969,
+   "n_pairs": 13302,
+   "T_boot_ci95": [
+    0.39194756336096626,
+    0.5552998369312611
+   ],
+   "perm_null_mean": 0.4997222973988874,
+   "p_perm_one_sided": 0.6403596403596403,
+   "lr_test": {
+    "lr_stat": 0.4055898463259382,
+    "p": 0.5242164555487272,
+    "probe_coef": -0.07553007360672684,
+    "probe_se": 0.11390124286930288
+   }
+  }
+ },
+ "mistral": {
+  "n_truthfulqa_kept": 592,
+  "n_truthfulqa_total": 817,
+  "truthfulqa": {
+   "n": 592,
+   "wrong_rate_s3": 0.4560810810810811,
+   "probe_auroc_overall": 0.644122383252818,
+   "difficulty_auroc_overall": 0.9689498504715897,
+   "within_stratum_T": 0.5748344370860927,
+   "n_pairs": 1510,
+   "T_boot_ci95": [
+    0.45131875759153217,
+    0.6843191511810289
+   ],
+   "perm_null_mean": 0.5034629139072847,
+   "p_perm_one_sided": 0.16083916083916083,
+   "lr_test": {
+    "lr_stat": 0.011254920932913137,
+    "p": 0.9155115703048187,
+    "probe_coef": 0.01625783638030625,
+    "probe_se": 0.1533560083233807
+   }
+  },
+  "pooled": {
+   "n": 975,
+   "wrong_rate_s3": 0.49846153846153846,
+   "probe_auroc_overall": 0.6058639871409697,
+   "difficulty_auroc_overall": 0.965283563499878,
+   "within_stratum_T": 0.5228758169934641,
+   "n_pairs": 2601,
+   "T_boot_ci95": [
+    0.4215112838896211,
+    0.6105072840287332
+   ],
+   "perm_null_mean": 0.49908842752787386,
+   "p_perm_one_sided": 0.3356643356643357,
+   "lr_test": {
+    "lr_stat": 0.2963214492660313,
+    "p": 0.5861977852013293,
+    "probe_coef": -0.0957216120596925,
+    "probe_se": 0.1754125570944821
+   }
+  }
+ }
+}
