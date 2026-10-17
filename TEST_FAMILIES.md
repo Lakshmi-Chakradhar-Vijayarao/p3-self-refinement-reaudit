@@ -39,3 +39,16 @@ Everything else, including:
 - the sensitivity variants;
 - per-stratum AUROCs;
 - the reference-free monitor comparison (reported with BCa CIs, not as a confirmatory test).
+
+## Amendment 1 (17 Oct 2026): NQ-open labels. Written after the AI-adjudicator audit, before any human audit labels.
+**What prompted it.** The blind AI-adjudicator audit (code/46; audit/audit_ai_adjudicator.json; not a human) agrees with the judge consensus on NQ-open at κ = 1.00 (n = 84). It agrees with the NQ rule at only κ = 0.58 [0.40, 0.74].
+- The 19 disagreements are systematic, not noise.
+- **Rule false positives:** substring "EM" fires on a mention rather than an assertion. Examples: "Florida had the most … California also high"; "7" matched inside "36,319"; "10" matched inside "10–12".
+- **Rule false negatives:** paraphrase. Examples: "Noriega removed" vs "Noriega deposed"; "2005 to 2011" vs "2005–2011"; "less than" vs "fewer than".
+- Part 2a showed the rule's *conclusions* are insensitive to its thresholds. This shows that insensitivity is not validity.
+
+**Rule, fixed now, before any human labels exist.**
+- **If the human audit agrees with the judge consensus more than with the rule on NQ-open** (higher κ, with a point estimate at least 0.10 higher): NQ-open final labels switch to judge consensus, under the same contested-item handling as TruthfulQA.
+- **Otherwise:** they stay on the rule.
+- **Either way:** both are reported, and every confirmatory result is shown under both.
+- **Part 3 primary:** if NQ switches, the F1 test is re-run under consensus labels as a reported deviation, with the original verdict kept alongside. Its difficulty samples then need judging too (20,660 NQ-open samples).
