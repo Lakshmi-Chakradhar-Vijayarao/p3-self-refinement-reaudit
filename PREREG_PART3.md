@@ -47,3 +47,12 @@ The PCs objected that conditioning on step-1 correctness does not hold difficult
 
 ## Prior expectation, stated for the record
 None of these results are known yet. My expectation is that measured difficulty absorbs most of the signal, because the probe reads h_s1, and step-1 hidden states plausibly encode how well the model knows the answer. The test is set up so either outcome is reportable.
+
+## Amendment 1 — third model (added 17 Oct 2026, before any Qwen3-8B data exist)
+**Model:** Qwen/Qwen3-8B, run through the identical protocol (code/41).
+- **Pool:** 817 TruthfulQA plus 683 NQ-open.
+- **Primary test:** the same within-difficulty permutation test (B = 1,000, full refit) on its NQ-open pipelines (n = 683), labelled by the NQ rule.
+- **Family:** F1b, a single test, α = 0.05.
+- **Probe:** identical (concat(h_s1, h_s2) → scaler → PCA-100 → logistic). Hidden states are taken at layer 32 of 36.
+- **Decision rule:** unchanged.
+- **Not changed by this amendment:** nothing already run. The NQ-open verdicts for Qwen2.5 and Mistral (commit 40118e3) stand as reported.
