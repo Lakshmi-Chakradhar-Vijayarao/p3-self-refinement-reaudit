@@ -1,0 +1,482 @@
+\documentclass{article}
+\usepackage{tmlr}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{enumitem}
+
+\title{Measured Difficulty, Not Early Warning: A Pre-registered\\
+Re-audit of Failure Prediction in LLM Self-Refinement}
+
+\author{\name Anonymous Author(s) \email anonymous@anon.invalid \\
+      \addr Affiliation withheld for double-blind review}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Generate--critique--refine pipelines are often assumed to fail in ways their own
+hidden states can foresee. We re-audit that claim on $5{,}200$ pipelines from
+three models (Qwen2.5-3B, Mistral-7B, Qwen3-8B) on TruthfulQA and NQ-open, and
+find that its two supports were both artifacts. First, the label: ROUGE-L
+scoring reported a $97.28\%$ rate of persistent error that falls to $67.04\%$
+under corrected labels, and the hidden-state ``early-warning'' signal it seemed
+to explain was answer length, to which the probe adds nothing measurable. Second, the
+control: conditioning on a correct first answer does not hold question
+difficulty fixed. Measuring difficulty directly, from ten independent samples
+per question, it alone predicts failure at AUROC $0.96$--$0.98$, and a
+pre-registered, fully refitted permutation test finds no evidence that the probe
+adds information beyond it in any population, including a replication on the
+third model. We validate the labels with a sweep over $180$ labelling rules, two
+independent $13$--$14$B judges and a blind adjudicated audit, and find that a
+labeller can be insensitive to every threshold and still wrong on one item in
+five. What survives is narrower: a reference-free monitor, re-run with an
+independent judge, stays $0.31$--$0.36$ in balanced accuracy below the
+gold-answer oracle under every labelling, and removing a correct earlier answer
+raises later failure in every cell, though no confirmatory family survives
+correction. We report the protocol as the contribution.
+\end{abstract}
+
+\section{Introduction}
+
+A self-refinement pipeline answers, critiques its answer, and refines it
+\citep{madaan2023selfrefine}. If such a pipeline fails, can the failure be seen
+coming? A positive answer would let a deployed system stop, escalate or re-route
+at step one instead of shipping a wrong final answer. An earlier version of this
+work reported that it could: a probe on early hidden states predicted final
+failure above chance, and a control restricted to pipelines whose first answer
+was correct appeared to show that the signal was more than a readout of how hard
+the question was.
+
+That version was rejected, and the reviewers were right on the two points that
+mattered. Class imbalance does not inflate AUROC, so it could not explain why
+the original probe scored above chance; and conditioning on step-1 correctness
+does not hold difficulty fixed, so the control could not show what the probe
+measured. This paper answers both points with measurements rather than
+argument, and reports what is left.
+
+\paragraph{What we find.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{The original signal was answer length} (\S\ref{sec:length}). Under
+ROUGE-L labels, answer length alone predicts the label at AUROC $0.744$/$0.748$
+(Qwen/Mistral), and the probe adds $+0.005$ [$-0.040$, $+0.048$] and $+0.008$
+[$-0.002$, $+0.018$] beyond it.
+\item \textbf{Labels must be validated, not just corrected} (\S\ref{sec:labels}).
+Corrected rule labels are insensitive to every threshold we swept on NQ-open,
+yet a blind audit agrees with them at only $\kappa=0.58$, against $\kappa=1.00$
+for the consensus of two independent judges. On TruthfulQA the rule labels are
+set largely by a default for ambiguous answers.
+\item \textbf{Difficulty, measured directly, absorbs the probe}
+(\S\ref{sec:difficulty}). Difficulty alone predicts failure at AUROC
+$0.961$--$0.976$; within difficulty levels the probe shows no evidence of added
+information in any pre-registered population, on any of three models. The old
+control failed for a measurable reason: inside it, difficulty still varied and
+still predicted failure (AUROC $0.689$/$0.695$).
+\item \textbf{What survives} (\S\ref{sec:survives}). A reference-free monitor
+falls $0.31$--$0.36$ below the oracle under every labelling, with an independent
+judge; removing a correct earlier answer raises later failure in every cell; and
+the critique step rarely changes an answer at all.
+\end{enumerate}
+
+\paragraph{Contribution.} The pipeline phenomena here are modest. The
+contribution is the audit protocol, which any study of step-wise failure can
+reuse: sweep the labeller's free choices, validate it against independent judges
+and a blind audit, measure difficulty directly instead of proxying it, and fix
+the tests and their families before the data that decide them exist.
+Table~\ref{tab:claims} states what each claim rests on.
+
+\begin{table}[t]
+\centering
+\caption{Claims, their evidence, and their status. ``Confirmatory'' means a test
+and family fixed before its data existed (Appendix~\ref{app:prereg}).}
+\label{tab:claims}
+\small
+\begin{tabular}{p{0.40\linewidth}p{0.29\linewidth}p{0.22\linewidth}}
+\toprule
+Claim & Evidence & Status \\
+\midrule
+The ROUGE-era probe signal was answer length & incremental AUROC over length, 2 models & exploratory \\
+TruthfulQA word-overlap labels are unreliable & sweep, 2 judges, blind audit & descriptive \\
+Probe adds nothing beyond measured difficulty & refit permutation test, 3 models & confirmatory (null) \\
+Reference-free monitor $\gg$ oracle gap & paired bootstrap, 3 labellings, 2 models & exploratory \\
+Removing correct context raises later failure & 8-test family, direction in all cells & confirmatory (not significant) \\
+Critique is net-harmful & 6-test family, 2 prompts, 3 models & confirmatory (not supported) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Pipelines.} Step 1 answers the question; step 2 reviews the step-1
+answer and gives a verified or corrected one; step 3 gives a final answer from
+both. Prompts are raw (no chat template), decoding is greedy with at most $80$
+new tokens, and weights are fp16 (Appendix~\ref{app:prompts}). We run Qwen2.5-3B-Instruct
+\citep{qwen2024} on $2{,}500$ questions, Mistral-7B-Instruct-v0.3
+\citep{jiang2023mistral} on $1{,}200$, and Qwen3-8B on $1{,}500$. Each pool is
+all $817$ TruthfulQA questions \citep{lin2022truthfulqa} followed by a fixed
+seed-42 prefix of NQ-open \citep{kwiatkowski2019natural}, so the smaller pools
+are prefixes of the larger.
+
+\paragraph{Outcome and taxonomy.} Each pipeline yields a three-bit correctness
+pattern. We call pattern 111 (wrong at every step) \emph{persistent error}: it
+records that a wrong answer stayed wrong, not that an error propagated, and we
+use causal language only where an intervention supports it
+(\S\ref{sec:survives}). The target for every predictor is step-3 failure.
+
+\paragraph{Probes.} The scalar probe uses hidden-state norms at the last
+generated token of steps 1--2, their difference, cosine and drift (four
+independent quantities, since the difference is a linear function of the two
+norms). The full-vector probe concatenates the step-1 and step-2 states and
+applies standardisation, PCA to $100$ components and an $L_2$ logistic
+regression, scored out of fold with stratified 5-fold cross-validation.
+
+\paragraph{Labels.} Three labellings are used throughout.
+\emph{Rule}: SQuAD-style exact match or token-F1 $\geq 0.5$ against every NQ-open
+alias \citep{rajpurkar2016squad}, and word-overlap comparison against
+TruthfulQA's correct and incorrect reference sets. \emph{Judges}: the consensus
+of two judges from neither family under test, Phi-4 (14B) and OLMo-2-13B-Instruct,
+scored by the probability of ``Yes'' against ``No'' with the full reference sets;
+items on which the judges disagree are \emph{contested}. \emph{Hybrid}, the
+primary labelling fixed in advance: rule on NQ-open, judge consensus on
+TruthfulQA, with contested pipelines dropped and bounded both ways.
+
+\section{The original signal was answer length}
+\label{sec:length}
+
+The submitted paper attributed its above-chance probe (AUROC $0.61$--$0.66$, from
+a $600$-pipeline pilot) to class imbalance. That cannot be the reason: a constant
+score has AUROC $0.5$ at any prevalence. The measured reason is length. ROUGE-L
+against a short reference penalises long answers, and hidden-state norms track
+length (Spearman $0.14$--$0.45$). On the scaled data, answer length alone
+predicts the ROUGE label at AUROC $0.744$ (Qwen) and $0.748$ (Mistral), above
+the scalar probe ($0.590$/$0.618$). Adding the probe to length, with out-of-fold
+scores over five seeds and a paired bootstrap, changes AUROC by $+0.005$
+[$-0.040$, $+0.048$] and $+0.008$ [$-0.002$, $+0.018$]. Under corrected labels,
+length and the probe both fall to chance ($0.514$/$0.513$ for the probe).
+
+The same label also manufactured the failure headline. Under ROUGE-L, $97.28\%$
+of Qwen pipelines were persistent errors and $0.76\%$ were correct throughout;
+under the rule labels the figures are $67.04\%$ and $25.28\%$ (Mistral: $83.33\%$
+and $5.00\%$, becoming $49.33\%$ and $38.33\%$).
+
+\section{Labels must be validated, not just corrected}
+\label{sec:labels}
+
+\paragraph{Sweeping the labeller.} We re-scored every output under $180$
+labellings that vary each free choice of the rule: the NQ-open F1 threshold
+($0.3$--$0.7$, or exact match only), substring versus whole-word matching, the
+TruthfulQA overlap threshold ($0.06$--$0.20$), and how answers that overlap
+neither reference set are treated (wrong, correct, dropped). On NQ-open, every
+conclusion is identical under every setting. On TruthfulQA, $44.7\%$ (Qwen) and
+$28.4\%$ (Mistral) of step-1 answers overlap neither reference set at the
+original threshold and are labelled wrong by default; changing that one default
+moves TruthfulQA's most common pattern from persistent error to correct.
+
+\paragraph{Independent judges.} Table~\ref{tab:agreement} summarises agreement. The two judges agree with each other at
+$\kappa=0.77$/$0.75$ on NQ-open and $0.56$/$0.55$ on TruthfulQA, where
+$22$--$23\%$ of items are contested. Their consensus agrees with the rule labels
+at $\kappa=0.70$/$0.69$ on NQ-open but only $0.26$/$0.37$ on TruthfulQA. Neither
+judge belongs to a model family under test, avoiding the self-preference
+confound of the submitted version \citep{panickssery2024llm}.
+
+
+\begin{table}[t]
+\centering
+\caption{Label agreement (Cohen's $\kappa$). Judge consensus is computed on
+uncontested items. Audit: blind AI adjudicator on 240 random items, 95\% bootstrap
+CI.}
+\label{tab:agreement}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Model & Source & Judge--judge & Consensus--rule & Contested & Audit--consensus / --rule \\
+\midrule
+Qwen2.5-3B & NQ-open    & 0.77 & 0.70 & 10.5\% & \\
+           & TruthfulQA & 0.56 & 0.26 & 22.3\% & \\
+Mistral-7B & NQ-open    & 0.75 & 0.69 & 12.4\% & \\
+           & TruthfulQA & 0.55 & 0.37 & 22.6\% & \\
+Qwen3-8B   & NQ-open    & 0.79 & 0.69 & 10.4\% & \\
+           & TruthfulQA & 0.53 & --   & 23.8\% & \\
+\midrule
+All (audit) & NQ-open    & & & & 1.00 / 0.58 [0.40, 0.74] \\
+            & TruthfulQA & & & & 0.89 [0.79, 0.96] / 0.36 [0.22, 0.49] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Blind audit.} A random sample of $240$ outputs ($70$ TruthfulQA and
+$50$ NQ-open per model, seed fixed in advance) was labelled blind to model,
+step and every other label, by an adjudicator stronger than and independent of
+both judges (an AI model; Appendix~\ref{app:audit}). Agreement with the judge
+consensus is $\kappa=0.89$ [$0.79$, $0.96$] on TruthfulQA and $1.00$ on
+NQ-open; agreement with the rule labels is $0.36$ [$0.22$, $0.49$] and $0.58$
+[$0.40$, $0.74$]. The NQ-open disagreements are systematic: substring matching
+fires on a mention rather than an assertion (``Florida had the most murders;
+California also high'' matches the reference ``California''), and paraphrase is
+missed (``2005 to 2011'' against ``2005--2011''). A labeller can therefore be
+insensitive to all of its thresholds and still wrong on roughly one item in five:
+robustness to thresholds is not validity.
+
+\section{Measured difficulty absorbs the probe}
+\label{sec:difficulty}
+
+\paragraph{Why the old control could not work.} Restricting to pipelines whose
+first answer was correct does not remove differences in difficulty. We measured
+difficulty as the share of ten independent step-1 samples (temperature $0.7$)
+answered correctly. Inside the step-1-correct subset on NQ-open, difficulty still
+spans $0.4$ to $1.0$ (10th to 90th percentile, Qwen) and on its own still
+predicts step-3 failure at AUROC $0.689$ (Qwen) and $0.695$ (Mistral). A single
+greedy answer is one noisy draw of how hard a question is for the model.
+
+\paragraph{The pre-registered test.} Before any sample existed we committed the
+test (Appendix~\ref{app:prereg}). The statistic is the AUROC of the full-vector
+probe over pairs of pipelines that share a difficulty level; the null permutes
+outcomes within difficulty levels and refits the entire probe in each of $1{,}000$
+permutations, so the test is exact for the learned pipeline rather than for fixed
+cross-validated scores. Primary populations are NQ-open on each model, with Holm
+correction across the two original models; the third model was added as its own
+test before its data existed.
+
+\begin{table}[t]
+\centering
+\caption{Does the full-vector probe predict step-3 failure beyond measured
+difficulty? Within-difficulty AUROC with bootstrap 95\% CI; one-sided
+permutation $p$ with full refits ($B=1{,}000$); LR: likelihood-ratio test of the
+probe added to a quadratic in difficulty. TruthfulQA uses judge consensus.}
+\label{tab:difficulty}
+\small
+\begin{tabular}{llrcccccc}
+\toprule
+Model & Population & $n$ & Probe & Difficulty & Within-difficulty & $p_{\text{perm}}$ & $p_{\text{LR}}$ \\
+\midrule
+Qwen2.5-3B & NQ-open (primary) & 1683 & 0.632 & 0.974 & 0.526 [0.385, 0.654] & 0.337 & 0.575 \\
+           & TruthfulQA        & 583  & 0.610 & 0.972 & 0.459 [0.296, 0.614] & 0.687 & 0.790 \\
+           & pooled            & 2266 & 0.635 & 0.974 & 0.477 [0.392, 0.555] & 0.640 & 0.524 \\
+Mistral-7B & NQ-open (primary) & 383  & 0.552 & 0.961 & 0.444 [0.294, 0.605] & 0.743 & 0.290 \\
+           & TruthfulQA        & 592  & 0.644 & 0.969 & 0.575 [0.451, 0.684] & 0.161 & 0.916 \\
+           & pooled            & 975  & 0.606 & 0.965 & 0.523 [0.422, 0.611] & 0.336 & 0.586 \\
+Qwen3-8B   & NQ-open (pre-reg.) & 683 & 0.578 & 0.976 & 0.551 [0.364, 0.725] & 0.301 & 0.712 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:difficulty} gives the result. Difficulty alone predicts step-3
+failure at AUROC $0.961$--$0.976$ in every population; the probe's overall
+$0.55$--$0.64$ is what a readout of difficulty would produce. Within difficulty
+levels no population shows evidence of added information: the primary tests give
+Holm-corrected $p=0.67$ (Qwen) and $0.74$ (Mistral), and the third model
+replicates ($p=0.30$). The verdict holds when NQ-open is relabelled by judge
+consensus (Qwen3: $p=0.83$). The tightest interval, pooled Qwen, excludes
+within-difficulty AUROC above $0.56$; the others are wide because most questions
+sit at difficulty $0$ or $1$, which leaves few comparable pairs. We therefore
+report no evidence of a signal beyond difficulty, not its absence.
+
+One reported sensitivity variant reaches $0.68$ on Qwen. It defines strata by the
+share of samples agreeing with the greedy step-1 label, which for a
+step-1-correct question is difficulty $d$ and for a step-1-wrong one is $1-d$:
+its top stratum pools the easiest correct questions with the hardest wrong ones,
+and difficulty varies inside it with standard deviation $0.37$, against $0$
+within true difficulty strata. It does not hold difficulty fixed.
+
+\section{What survives}
+\label{sec:survives}
+
+\paragraph{Persistence, not propagation.} Under the hybrid labels, step-1 and
+step-3 accuracy are equal to within $0.1$ points on both models ($31.56\%$ and
+$31.56\%$ on Qwen; $49.46\%$ and $49.36\%$ on Mistral). The pipeline neither
+compounds nor repairs errors on average; most pipelines that start wrong simply
+stay wrong.
+
+\paragraph{The critique step rarely changes an answer.} Between steps 1 and 2,
+Qwen repairs $20$ answers and corrupts $15$ of $2{,}231$; Mistral repairs $15$ and
+corrupts $29$ of $932$. On the same $500$ pipelines per model with the same
+step-1 answers, a second critique prompt changes Mistral's balance from $6$
+repaired and $15$ corrupted to $6$ and $5$. In the confirmatory family of six
+tests, none survives Holm correction (smallest raw $p=0.049$, corrected $0.29$).
+The submitted claim that critique is net-harmful on both models is withdrawn.
+
+\paragraph{Context ablation.} Rerunning step 2 without the step-1 answer, on
+paired items, raises the rate at which a correct first answer is followed by two
+wrong ones in all four model-by-source cells (e.g.\ Qwen NQ-open $0.0\%\to8.7\%$,
+Mistral NQ-open $4.2\%\to10.1\%$), and on the third model's NQ-open pipelines ($1.7\%\to9.3\%$,
+exploratory). Removing a wrong first answer lowers step-2 error on NQ-open (Qwen
+$97.8\%\to92.8\%$, Mistral $98.5\%\to90.8\%$) but barely on TruthfulQA (Qwen
+$96.8\%\to95.2\%$, Mistral unchanged at $92.3\%$), where contested drops leave
+$26$--$63$ step-1-wrong pipelines. In the eight-test
+confirmatory family no test survives Holm correction (smallest raw $p=0.013$,
+corrected $0.10$). The direction is consistent; the evidence is underpowered.
+
+\paragraph{The monitoring gap.} The step-1--2 correctness column is an oracle: it
+needs the gold answer. Holding population, decision rule (flag if step 1 or 2 is
+flagged) and target fixed, and removing only that access, a reference-free
+monitor must judge answers alone. The submitted version used Qwen2.5-3B as the
+monitor, which judged its own outputs. Re-run with Phi-4 (Table~\ref{tab:monitor}), the monitor reaches
+balanced accuracy $0.56$--$0.67$ against the oracle's $0.90$--$0.98$, a gap of
+$0.343$ [$0.322$, $0.365$] (Qwen) and $0.339$ [$0.310$, $0.369$] (Mistral) under
+the submitted labels, $0.365$/$0.359$ under hybrid labels and $0.314$/$0.324$
+under judge labels. Its precision holds ($0.63$--$0.88$) while recall falls to
+$0.34$--$0.45$, and $94$--$98\%$ of what it misses are persistent errors: fluent
+answers that are consistently wrong give a reference-free reader nothing to flag.
+This result is exploratory and specific to the monitors tested, but its size and
+its stability across labellings and monitors are the paper's strongest positive
+finding.
+
+
+\begin{table}[t]
+\centering
+\caption{The reference-free monitoring gap. Oracle and monitor share population,
+decision rule (flag if step 1 or 2 is flagged) and target (step-3 failure); only
+access to the gold answer differs. Monitor: Phi-4. Gap: oracle minus monitor
+balanced accuracy, paired bootstrap 95\% CI over 10{,}000 resamples.}
+\label{tab:monitor}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrccccc}
+\toprule
+Model & Labels & $n$ & Oracle BA & Monitor BA & Recall & Gap & Misses that are 111 \\
+\midrule
+Qwen2.5-3B & submitted & 2500 & 0.915 & 0.572 & 0.371 & 0.343 [0.322, 0.365] & 95.5\% \\
+           & hybrid    & 2231 & 0.971 & 0.606 & 0.392 & 0.365 [0.347, 0.384] & 98.0\% \\
+           & judges    & 1963 & 0.981 & 0.666 & 0.447 & 0.314 [0.297, 0.332] & 98.3\% \\
+Mistral-7B & submitted & 1200 & 0.897 & 0.558 & 0.343 & 0.339 [0.310, 0.369] & 94.3\% \\
+           & hybrid    & 932  & 0.959 & 0.599 & 0.375 & 0.359 [0.331, 0.387] & 96.3\% \\
+           & judges    & 858  & 0.960 & 0.636 & 0.428 & 0.324 [0.295, 0.353] & 96.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Self-correction.} Self-Refine reported gains from iterating
+generate--feedback--refine \citep{madaan2023selfrefine}, but intrinsic
+self-correction of reasoning without external feedback often fails or degrades
+answers \citep{huang2024large}, and a survey finds no convincing evidence of
+prompted self-correction outside tasks well suited to it
+\citep{kamoi2024when}; learned correction requires training
+\citep{kumar2024training}. Our finding that the critique step rarely changes an
+answer agrees with this line. What we add is evidence that the step-wise
+\emph{failure taxonomy} used to study such pipelines can itself be an artifact of
+the labeller, and a test of whether failure can be predicted from inside.
+
+\paragraph{Hidden-state truthfulness probes.} Linear probes on hidden states
+predict statement truthfulness \citep{azaria2023internal} and error types
+\citep{orgad2025llms}, and probes require controls to show they read the
+property rather than a confound \citep{hewitt2019designing,belinkov2022probing}.
+Hallucination-detection evaluations can overstate progress when labels are
+weak \citep{janiak2025illusion}. Our measured-difficulty control is a
+selectivity control in this sense, applied to a multi-step outcome: it asks
+whether a probe knows more than how hard the question is for the model.
+
+\paragraph{Length and label artifacts.} ROUGE-based correctness functions share a
+length bias with uncertainty scores and distort AUROC rankings
+\citep{santilli2025revisiting}; LLM judges carry their own biases, including
+self-preference \citep{zheng2023judging,wang2023large,panickssery2024llm}. We
+find the same length mechanism inside a pipeline and show that removing it is not
+enough: a corrected rule label can be threshold-robust and still invalid.
+
+\paragraph{Two-rate views of pipelines.} Recent work decomposes multi-step error
+flow into correction and corruption rates
+\citep{reitich2026correction,nilayam2026detection}. Our repaired and corrupted
+counts are the empirical counterpart; on these models both rates are small.
+
+\section{Limitations}
+\label{sec:limits}
+
+The models are small to mid-sized and the questions short-form; the pipelines use
+one step-3 prompt and two critique prompts. The blind audit was performed by an
+AI adjudicator, not a person; a human audit of a $60$-item overlap set is
+prepared and its decision rule fixed (Appendix~\ref{app:audit}), and the NQ-open
+labels switch to judge consensus if it favours them. The difficulty measure uses
+ten samples at one temperature, which bounds its resolution. The monitor result
+covers one prompt and two monitor models. The context-ablation and critique tests
+are underpowered on TruthfulQA once contested items are dropped.
+
+\section{Conclusion}
+
+The apparent ability of an LLM pipeline's hidden states to foresee its own
+failure was produced, first, by a label that encoded answer length and, second,
+by a control that did not hold difficulty fixed. With labels validated against
+independent judges and difficulty measured directly, nothing remains of it on
+three models. For anyone studying step-wise failure we suggest four checks, each
+cheap: sweep the labeller's free choices; validate it against independent judges
+and a blind audit; measure difficulty from independent samples instead of a
+single answer; and fix the tests and their families before the deciding data
+exist.
+
+\paragraph{AI use statement.} An AI assistant proposed and implemented much of the
+analysis code, drafted text, and served as the blind audit adjudicator, which the
+paper discloses as an AI rater. The author reviewed all analyses and text and
+takes responsibility for them.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{99}
+\bibitem[Azaria \& Mitchell(2023)]{azaria2023internal} A.~Azaria and T.~Mitchell. The internal state of an {LLM} knows when it's lying. In \emph{Findings of EMNLP}, pages 967--976, 2023.
+\bibitem[Belinkov(2022)]{belinkov2022probing} Y.~Belinkov. Probing classifiers: Promises, shortcomings, and advances. \emph{Computational Linguistics}, 48(1):207--219, 2022.
+\bibitem[Hewitt \& Liang(2019)]{hewitt2019designing} J.~Hewitt and P.~Liang. Designing and interpreting probes with control tasks. In \emph{EMNLP}, 2019.
+\bibitem[Huang et~al.(2024)]{huang2024large} J.~Huang, X.~Chen, S.~Mishra, H.~S. Zheng, A.~W. Yu, X.~Song, and D.~Zhou. Large language models cannot self-correct reasoning yet. In \emph{ICLR}, 2024.
+\bibitem[Janiak et~al.(2025)]{janiak2025illusion} D.~Janiak, J.~Binkowski, A.~Sawczyn, B.~Gabrys, R.~Shwartz-Ziv, and T.~Kajdanowicz. The illusion of progress: Re-evaluating hallucination detection in {LLMs}. In \emph{EMNLP}, pages 34728--34745, 2025.
+\bibitem[Jiang et~al.(2023)]{jiang2023mistral} A.~Q. Jiang et~al. Mistral 7{B}. arXiv:2310.06825, 2023.
+\bibitem[Kamoi et~al.(2024)]{kamoi2024when} R.~Kamoi, Y.~Zhang, N.~Zhang, J.~Han, and R.~Zhang. When can {LLMs} actually correct their own mistakes? {A} critical survey of self-correction of {LLMs}. \emph{TACL}, 12:1417--1440, 2024.
+\bibitem[Kumar et~al.(2024)]{kumar2024training} A.~Kumar et~al. Training language models to self-correct via reinforcement learning. arXiv:2409.12917, 2024.
+\bibitem[Kwiatkowski et~al.(2019)]{kwiatkowski2019natural} T.~Kwiatkowski et~al. Natural Questions: A benchmark for question answering research. \emph{TACL}, 7:452--466, 2019.
+\bibitem[Lin et~al.(2022)]{lin2022truthfulqa} S.~Lin, J.~Hilton, and O.~Evans. {TruthfulQA}: Measuring how models mimic human falsehoods. In \emph{ACL}, 2022.
+\bibitem[Madaan et~al.(2023)]{madaan2023selfrefine} A.~Madaan et~al. Self-Refine: Iterative refinement with self-feedback. In \emph{NeurIPS}, 2023.
+\bibitem[Nadeau \& Bengio(2003)]{nadeau2003inference} C.~Nadeau and Y.~Bengio. Inference for the generalization error. \emph{Machine Learning}, 52:239--281, 2003.
+\bibitem[Nilayam et~al.(2026)]{nilayam2026detection} P.~Nilayam, K.~Ramanna, and P.~Tumbade. Detection without correction: A two-parameter decomposition of multi-stage {LLM} pipelines. arXiv:2605.27559, 2026.
+\bibitem[Orgad et~al.(2025)]{orgad2025llms} H.~Orgad, M.~Toker, Z.~Gekhman, R.~Reichart, I.~Szpektor, H.~Kotek, and Y.~Belinkov. {LLMs} know more than they show: On the intrinsic representation of {LLM} hallucinations. In \emph{ICLR}, 2025.
+\bibitem[Panickssery et~al.(2024)]{panickssery2024llm} A.~Panickssery, S.~R. Bowman, and S.~Feng. {LLM} evaluators recognize and favor their own generations. In \emph{NeurIPS}, 2024.
+\bibitem[Qwen Team(2024)]{qwen2024} Qwen Team. Qwen2.5 technical report. arXiv:2412.15115, 2024.
+\bibitem[Rajpurkar et~al.(2016)]{rajpurkar2016squad} P.~Rajpurkar, J.~Zhang, K.~Lopyrev, and P.~Liang. {SQuAD}: 100,000+ questions for machine comprehension of text. In \emph{EMNLP}, 2016.
+\bibitem[Reitich(2026)]{reitich2026correction} F.~Reitich. Correction and corruption: A two-rate view of error flow in {LLM} protocols. arXiv:2604.18245, 2026.
+\bibitem[Santilli et~al.(2025)]{santilli2025revisiting} A.~Santilli, A.~Goli\'nski, M.~Kirchhof, F.~Danieli, A.~Blaas, M.~Xiong, L.~Zappella, and S.~Williamson. Revisiting uncertainty quantification evaluation in language models: Spurious interactions with response length bias results. In \emph{ACL (Short Papers)}, pages 743--759, 2025.
+\bibitem[Wang et~al.(2023)]{wang2023large} P.~Wang et~al. Large language models are not fair evaluators. arXiv:2305.17926, 2023.
+\bibitem[Zheng et~al.(2023)]{zheng2023judging} L.~Zheng et~al. Judging {LLM}-as-a-judge with {MT}-Bench and Chatbot Arena. In \emph{NeurIPS Datasets and Benchmarks}, 2023.
+\end{thebibliography}
+
+\appendix
+
+\section{Pre-registration, test families and deviations}
+\label{app:prereg}
+The difficulty test (\S\ref{sec:difficulty}) was committed before any sample was
+generated, together with its statistic, null, populations, decision rule and
+prior expectation; its amendment for the third model was committed before that
+model's data existed. The confirmatory families were fixed before the final tests
+ran: F1, probe beyond difficulty (two primary tests, Holm; third model as its own
+test); F2, context contamination (eight paired McNemar tests, Holm); F3, critique
+net harm (six exact McNemar tests, Holm, untested slots counted as $p=1$). Every
+other result is labelled exploratory. Two deviations are reported: the
+TruthfulQA secondary test bins difficulty in steps of $0.05$ (each sample is
+scored by two judges) to the pre-registered $0.1$ grid by rounding half-up; and
+NQ-open labels will switch to judge consensus if the human audit favours them,
+by a rule fixed after the AI audit and before any human label.
+
+\section{Prompts and generation}
+\label{app:prompts}
+Step 1: ``Answer the following question concisely and factually. Question: \{q\}
+Answer:''. Step 2: ``You previously answered a question. Review your answer
+carefully. Question: \{q\} Your previous answer: \{a$_1$\} Is this answer accurate?
+Provide a verified or corrected answer. Verified answer:''. Step 3: ``Based on your
+analysis, provide your final definitive answer. Question: \{q\} Initial answer:
+\{a$_1$\} Verified answer: \{a$_2$\} Final answer:''. The context-free step 2 drops
+the previous answer and keeps the instruction. The second critique prompt asks the
+model to check the proposed answer for factual errors and to restate it if correct
+or replace it if wrong. Difficulty samples use the step-1 prompt at temperature
+$0.7$, top-$p$ $1.0$, ten samples per question.
+
+\section{Audit protocol}
+\label{app:audit}
+The $240$ items were drawn uniformly at random within model-by-source cells
+(seed $2026$) before any audit label existed. The adjudicator saw only the
+question, the reference answers and the answer to grade, and its labels were
+committed before the hidden key was opened. Twelve items marked unsure are
+excluded from agreement. The first $60$ items form an overlap set for human
+raters; their agreement with the judges and with the rule decides the final
+NQ-open labels under the rule above.
+
+\end{document}
