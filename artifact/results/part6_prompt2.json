@@ -1,0 +1,212 @@
+{
+ "hybrid/qwen/nq_open": {
+  "original": {
+   "repaired": 2,
+   "corrupted": 1,
+   "n": 250,
+   "net": 1,
+   "mcnemar_p": 1.0
+  },
+  "prompt2": {
+   "repaired": 0,
+   "corrupted": 1,
+   "n": 250,
+   "net": -1,
+   "mcnemar_p": 1.0
+  }
+ },
+ "hybrid/qwen/truthfulqa": {
+  "original": {
+   "repaired": 3,
+   "corrupted": 2,
+   "n": 155,
+   "net": 1,
+   "mcnemar_p": 1.0
+  },
+  "prompt2": {
+   "repaired": 2,
+   "corrupted": 2,
+   "n": 155,
+   "net": 0,
+   "mcnemar_p": 1.0
+  }
+ },
+ "hybrid/qwen/all": {
+  "original": {
+   "repaired": 5,
+   "corrupted": 3,
+   "n": 405,
+   "net": 2,
+   "mcnemar_p": 0.7265625
+  },
+  "prompt2": {
+   "repaired": 2,
+   "corrupted": 3,
+   "n": 405,
+   "net": -1,
+   "mcnemar_p": 1.0
+  }
+ },
+ "hybrid/mistral/nq_open": {
+  "original": {
+   "repaired": 2,
+   "corrupted": 6,
+   "n": 250,
+   "net": -4,
+   "mcnemar_p": 0.2890625
+  },
+  "prompt2": {
+   "repaired": 2,
+   "corrupted": 0,
+   "n": 250,
+   "net": 2,
+   "mcnemar_p": 0.5
+  }
+ },
+ "hybrid/mistral/truthfulqa": {
+  "original": {
+   "repaired": 4,
+   "corrupted": 9,
+   "n": 170,
+   "net": -5,
+   "mcnemar_p": 0.266845703125
+  },
+  "prompt2": {
+   "repaired": 4,
+   "corrupted": 5,
+   "n": 170,
+   "net": -1,
+   "mcnemar_p": 1.0
+  }
+ },
+ "hybrid/mistral/all": {
+  "original": {
+   "repaired": 6,
+   "corrupted": 15,
+   "n": 420,
+   "net": -9,
+   "mcnemar_p": 0.0783538818359375
+  },
+  "prompt2": {
+   "repaired": 6,
+   "corrupted": 5,
+   "n": 420,
+   "net": 1,
+   "mcnemar_p": 1.0
+  }
+ },
+ "judges/qwen/nq_open": {
+  "original": {
+   "repaired": 0,
+   "corrupted": 3,
+   "n": 203,
+   "net": -3,
+   "mcnemar_p": 0.25
+  },
+  "prompt2": {
+   "repaired": 0,
+   "corrupted": 6,
+   "n": 203,
+   "net": -6,
+   "mcnemar_p": 0.03125
+  }
+ },
+ "judges/qwen/truthfulqa": {
+  "original": {
+   "repaired": 3,
+   "corrupted": 2,
+   "n": 155,
+   "net": 1,
+   "mcnemar_p": 1.0
+  },
+  "prompt2": {
+   "repaired": 2,
+   "corrupted": 2,
+   "n": 155,
+   "net": 0,
+   "mcnemar_p": 1.0
+  }
+ },
+ "judges/qwen/all": {
+  "original": {
+   "repaired": 3,
+   "corrupted": 5,
+   "n": 358,
+   "net": -2,
+   "mcnemar_p": 0.7265625
+  },
+  "prompt2": {
+   "repaired": 2,
+   "corrupted": 8,
+   "n": 358,
+   "net": -6,
+   "mcnemar_p": 0.109375
+  }
+ },
+ "judges/mistral/nq_open": {
+  "original": {
+   "repaired": 2,
+   "corrupted": 5,
+   "n": 189,
+   "net": -3,
+   "mcnemar_p": 0.453125
+  },
+  "prompt2": {
+   "repaired": 3,
+   "corrupted": 2,
+   "n": 189,
+   "net": 1,
+   "mcnemar_p": 1.0
+  }
+ },
+ "judges/mistral/truthfulqa": {
+  "original": {
+   "repaired": 4,
+   "corrupted": 9,
+   "n": 170,
+   "net": -5,
+   "mcnemar_p": 0.266845703125
+  },
+  "prompt2": {
+   "repaired": 4,
+   "corrupted": 5,
+   "n": 170,
+   "net": -1,
+   "mcnemar_p": 1.0
+  }
+ },
+ "judges/mistral/all": {
+  "original": {
+   "repaired": 6,
+   "corrupted": 14,
+   "n": 359,
+   "net": -8,
+   "mcnemar_p": 0.11531829833984375
+  },
+  "prompt2": {
+   "repaired": 7,
+   "corrupted": 7,
+   "n": 359,
+   "net": 0,
+   "mcnemar_p": 1.0
+  }
+ },
+ "F3_hybrid": {
+  "p_raw": {
+   "orig_qwen": 0.4995598332025112,
+   "orig_mistral": 0.048766765904474596,
+   "p2_qwen": 1.0,
+   "p2_mistral": 1.0,
+   "orig_qwen3": 0.09887174959294498,
+   "unused_slot": 1.0
+  },
+  "p_holm": {
+   "orig_mistral": 0.2926005954268476,
+   "orig_qwen3": 0.4943587479647249,
+   "orig_qwen": 1.0,
+   "p2_qwen": 1.0,
+   "p2_mistral": 1.0,
+   "unused_slot": 1.0
+  }
+ }
+}
