@@ -9,6 +9,23 @@ Every point from the Verify-Agents reviews (7JZj, By6x, ab6F, dV5o), the AC and 
 
 **Status:** ✅ done (result committed) · 🟡 in progress or partly answered · ⬜ to do
 
+## Status, 25 Oct 2026
+
+**Answered, with results committed:** #1–5, #7–28.
+
+**Paper:** `paper_v2/main.tex` (TMLR format, 8 pp, abstract 237 words). The verifier `code/53` passes 98 checks, and each guard fires on the submitted text.
+
+**Open:**
+- **#6, human audit (you):** the 60-item overlap set in `audit/audit.html`. It decides the final NQ-open labels under TEST_FAMILIES Amendment 1. If it favours the judges, re-run F1 and F2 under consensus labels; that needs judging the 20,660 NQ-open difficulty samples.
+- **#29, hygiene:** anonymise and zip the supplementary; scan it for identifiers and tokens.
+- **#30, venue:** TMLR, January 2027, when the quota resets.
+
+**Verdicts:**
+- **F1** (probe beyond difficulty): null on all three models.
+- **F2** (context contamination): no test survives Holm. Direction is consistent in all cells.
+- **F3** (critique harm): not supported.
+- **Monitor gap:** 0.31–0.36 under every labelling (exploratory).
+
 ---
 
 ## A. Reviewer and PC points
