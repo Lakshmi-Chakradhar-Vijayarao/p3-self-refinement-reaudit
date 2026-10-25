@@ -138,6 +138,7 @@ guard("pilot range presented as scaled", r"0\.610\s*--\s*0\.662|0\.61--0\.66(?![
 guard("Independent Researcher", r"Independent Researcher")
 guard("AI audit called human", r"human audit (shows|finds|agrees)")
 guard("audit disclosed as AI", r"\(an AI model", must_absent=False)
+guard("no human audit disclosed", r"No human audit was performed", must_absent=False)
 guard("pre-registration disclosed", r"Before any sample existed we committed the test", must_absent=False)
 wc = len(re.sub(r"[$\\{}]", " ", re.search(r"begin\{abstract\}(.*?)end\{abstract\}", TEX, re.S).group(1)).split())
 if wc > 250: bad.append(f"abstract has {wc} words (> 250)")

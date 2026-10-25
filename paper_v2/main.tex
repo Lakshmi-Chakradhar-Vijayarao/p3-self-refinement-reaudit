@@ -389,10 +389,11 @@ counts are the empirical counterpart; on these models both rates are small.
 \label{sec:limits}
 
 The models are small to mid-sized and the questions short-form; the pipelines use
-one step-3 prompt and two critique prompts. The blind audit was performed by an
-AI adjudicator, not a person; a human audit of a $60$-item overlap set is
-prepared and its decision rule fixed (Appendix~\ref{app:audit}), and the NQ-open
-labels switch to judge consensus if it favours them. The difficulty measure uses
+one step-3 prompt and two critique prompts. No human audit was performed: the only blind audit was by an AI adjudicator,
+independent of both judges, so the label validation rests on three automated
+raters that agree with each other far more than with the rule labels, not on human
+judgement. Primary NQ-open labels therefore stay on the rule, and every
+confirmatory result is also reported under judge-consensus labels. The difficulty measure uses
 ten samples at one temperature, which bounds its resolution. The monitor result
 covers one prompt and two monitor models. The context-ablation and critique tests
 are underpowered on TruthfulQA once contested items are dropped.
@@ -452,9 +453,10 @@ test); F2, context contamination (eight paired McNemar tests, Holm); F3, critiqu
 net harm (six exact McNemar tests, Holm, untested slots counted as $p=1$). Every
 other result is labelled exploratory. Two deviations are reported: the
 TruthfulQA secondary test bins difficulty in steps of $0.05$ (each sample is
-scored by two judges) to the pre-registered $0.1$ grid by rounding half-up; and
-NQ-open labels will switch to judge consensus if the human audit favours them,
-by a rule fixed after the AI audit and before any human label.
+scored by two judges) to the pre-registered $0.1$ grid by rounding half-up; and a rule fixed after the AI audit would have
+switched NQ-open labels to judge consensus had a human audit favoured them; no
+human audit was performed, so the rule labels stand and judge-consensus results
+are reported alongside.
 
 \section{Prompts and generation}
 \label{app:prompts}
@@ -475,8 +477,7 @@ The $240$ items were drawn uniformly at random within model-by-source cells
 (seed $2026$) before any audit label existed. The adjudicator saw only the
 question, the reference answers and the answer to grade, and its labels were
 committed before the hidden key was opened. Twelve items marked unsure are
-excluded from agreement. The first $60$ items form an overlap set for human
-raters; their agreement with the judges and with the rule decides the final
-NQ-open labels under the rule above.
+excluded from agreement. A $60$-item overlap set was prepared for human raters, but no human audit was
+performed.
 
 \end{document}

@@ -52,3 +52,10 @@ Everything else, including:
 - **Otherwise:** they stay on the rule.
 - **Either way:** both are reported, and every confirmatory result is shown under both.
 - **Part 3 primary:** if NQ switches, the F1 test is re-run under consensus labels as a reported deviation, with the original verdict kept alongside. Its difficulty samples then need judging too (20,660 NQ-open samples).
+
+## Amendment 2 (26 Oct 2026): no human audit. Final NQ-open labels.
+No human rater was available. The human audit in Amendment 1 is therefore not run, and its condition is not met.
+- **Primary labels:** NQ-open stays on the rule, as Amendment 1 specifies for that case.
+- **Sensitivity:** every confirmatory result is also reported under judge-consensus labels, as Amendment 1 requires. For F1 on Qwen2.5-3B and Mistral-7B, that needs the 20,660 NQ-open difficulty samples judged (code/54). That run was launched before any of its results existed.
+- **The paper must state:** the only blind audit was performed by an AI adjudicator, and no human audit was performed.
+- **No result has been changed by this amendment.**
