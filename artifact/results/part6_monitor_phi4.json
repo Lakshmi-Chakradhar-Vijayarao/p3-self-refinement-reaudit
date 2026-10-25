@@ -1,0 +1,187 @@
+{
+ "qwen/original": {
+  "n": 2500,
+  "oracle": {
+   "TP": 1716,
+   "FP": 106,
+   "FN": 46,
+   "TN": 632,
+   "recall": 0.9738933030646992,
+   "specificity": 0.8563685636856369,
+   "precision": 0.9418221734357849,
+   "balanced_accuracy": 0.915130933375168
+  },
+  "monitor_phi4": {
+   "TP": 654,
+   "FP": 168,
+   "FN": 1108,
+   "TN": 570,
+   "recall": 0.3711691259931896,
+   "specificity": 0.7723577235772358,
+   "precision": 0.7956204379562044,
+   "balanced_accuracy": 0.5717634247852127
+  },
+  "gap_balanced_accuracy": 0.34336750858995535,
+  "gap_ci95": [
+   0.3222336007910619,
+   0.36474011544704504
+  ],
+  "share_of_misses_that_are_persistent_111": 0.9548736462093863
+ },
+ "qwen/hybrid": {
+  "n": 2231,
+  "oracle": {
+   "TP": 1509,
+   "FP": 33,
+   "FN": 18,
+   "TN": 671,
+   "recall": 0.9882121807465619,
+   "specificity": 0.953125,
+   "precision": 0.9785992217898832,
+   "balanced_accuracy": 0.970668590373281
+  },
+  "monitor_phi4": {
+   "TP": 599,
+   "FP": 127,
+   "FN": 928,
+   "TN": 577,
+   "recall": 0.3922724296005239,
+   "specificity": 0.8196022727272727,
+   "precision": 0.8250688705234159,
+   "balanced_accuracy": 0.6059373511638984
+  },
+  "gap_balanced_accuracy": 0.36473123920938266,
+  "gap_ci95": [
+   0.34667144936413424,
+   0.3836101067562059
+  ],
+  "share_of_misses_that_are_persistent_111": 0.9795258620689655
+ },
+ "qwen/judges": {
+  "n": 1963,
+  "oracle": {
+   "TP": 1260,
+   "FP": 24,
+   "FN": 5,
+   "TN": 674,
+   "recall": 0.9960474308300395,
+   "specificity": 0.9656160458452722,
+   "precision": 0.9813084112149533,
+   "balanced_accuracy": 0.9808317383376559
+  },
+  "monitor_phi4": {
+   "TP": 566,
+   "FP": 80,
+   "FN": 699,
+   "TN": 618,
+   "recall": 0.4474308300395257,
+   "specificity": 0.8853868194842407,
+   "precision": 0.8761609907120743,
+   "balanced_accuracy": 0.6664088247618832
+  },
+  "gap_balanced_accuracy": 0.3144229135757727,
+  "gap_ci95": [
+   0.29702648929231845,
+   0.3319622848937586
+  ],
+  "share_of_misses_that_are_persistent_111": 0.9828326180257511
+ },
+ "mistral/original": {
+  "n": 1200,
+  "oracle": {
+   "TP": 623,
+   "FP": 99,
+   "FN": 18,
+   "TN": 460,
+   "recall": 0.9719188767550702,
+   "specificity": 0.8228980322003577,
+   "precision": 0.8628808864265928,
+   "balanced_accuracy": 0.8974084544777139
+  },
+  "monitor_phi4": {
+   "TP": 220,
+   "FP": 127,
+   "FN": 421,
+   "TN": 432,
+   "recall": 0.34321372854914195,
+   "specificity": 0.7728085867620751,
+   "precision": 0.6340057636887608,
+   "balanced_accuracy": 0.5580111576556085
+  },
+  "gap_balanced_accuracy": 0.3393972968221054,
+  "gap_ci95": [
+   0.30987009061706255,
+   0.36891409843131884
+  ],
+  "share_of_misses_that_are_persistent_111": 0.9429928741092637
+ },
+ "mistral/hybrid": {
+  "n": 932,
+  "oracle": {
+   "TP": 467,
+   "FP": 33,
+   "FN": 5,
+   "TN": 427,
+   "recall": 0.989406779661017,
+   "specificity": 0.9282608695652174,
+   "precision": 0.934,
+   "balanced_accuracy": 0.9588338246131172
+  },
+  "monitor_phi4": {
+   "TP": 177,
+   "FP": 81,
+   "FN": 295,
+   "TN": 379,
+   "recall": 0.375,
+   "specificity": 0.8239130434782609,
+   "precision": 0.686046511627907,
+   "balanced_accuracy": 0.5994565217391304
+  },
+  "gap_balanced_accuracy": 0.3593773028739867,
+  "gap_ci95": [
+   0.33127481727415853,
+   0.387402461436786
+  ],
+  "share_of_misses_that_are_persistent_111": 0.9627118644067797
+ },
+ "mistral/judges": {
+  "n": 858,
+  "oracle": {
+   "TP": 394,
+   "FP": 33,
+   "FN": 3,
+   "TN": 428,
+   "recall": 0.9924433249370277,
+   "specificity": 0.928416485900217,
+   "precision": 0.9227166276346604,
+   "balanced_accuracy": 0.9604299054186223
+  },
+  "monitor_phi4": {
+   "TP": 170,
+   "FP": 72,
+   "FN": 227,
+   "TN": 389,
+   "recall": 0.4282115869017632,
+   "specificity": 0.8438177874186551,
+   "precision": 0.7024793388429752,
+   "balanced_accuracy": 0.6360146871602091
+  },
+  "gap_balanced_accuracy": 0.32441521825841313,
+  "gap_ci95": [
+   0.2953521623132736,
+   0.35337171817523605
+  ],
+  "share_of_misses_that_are_persistent_111": 0.960352422907489
+ },
+ "submitted_reference": {
+  "monitor": "Qwen2.5-3B (judged its own Qwen outputs)",
+  "balanced_accuracy": {
+   "qwen": 0.54,
+   "mistral": 0.535
+  },
+  "gap": {
+   "qwen": 0.375,
+   "mistral": 0.362
+  }
+ }
+}
