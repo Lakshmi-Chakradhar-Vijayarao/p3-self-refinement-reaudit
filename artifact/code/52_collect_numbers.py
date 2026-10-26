@@ -40,6 +40,7 @@ for m in ("qwen", "mistral"):
 N["qwen3.F1b"], N["qwen3.desc"], N["qwen3.agreement"] = q3["F1b"], q3["descriptive"], q3["agreement"]
 N["audit"] = {k: au[k] for k in ("truthfulqa", "nq_open", "all")}
 N["F3"] = pr["F3_hybrid"]
+N["F1.consensus"] = L("part3_f1_consensus_nq.json")
 # F2: 2 models x 2 sources x 2 arms, Holm, hybrid labels
 f2 = {}
 for m in ("qwen", "mistral"):

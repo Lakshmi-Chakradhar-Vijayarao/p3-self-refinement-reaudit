@@ -76,7 +76,7 @@ for mm, name in ((q, "Qwen2.5-3B"), (m, "Mistral-7B")):
         check(f"F1 {mm} {pop} n", f"& {r['n']} & {r['probe_auroc_overall']:.3f}", r["n"], "{}")
 r = N["qwen3.F1b"]["rule (pre-registered)"]
 check("F1b qwen3", f"683 & {r['probe_auroc_overall']:.3f} & {r['difficulty_auroc_overall']:.3f} & {r['within_stratum_T']:.3f} [{r['T_boot_ci95'][0]:.3f}, {r['T_boot_ci95'][1]:.3f}] & {r['p_perm_one_sided']:.3f} & {r['lr_test']['p']:.3f}", r["n"], "{}")
-check("F1b qwen3 judges p", "(Qwen3: $p=0.83$)", N["qwen3.F1b"]["judge consensus (Amendment 1 sensitivity)"]["p_perm_one_sided"], "{:.2f}")
+check("F1b qwen3 judges p", "and $p=0.83$ for Qwen3", N["qwen3.F1b"]["judge consensus (Amendment 1 sensitivity)"]["p_perm_one_sided"], "{:.2f}")
 check("holm qwen", "$p=0.67$ (Qwen)", N[f"{q}.F1.nq"]["p_holm"], "{:.2f}")
 check("holm mistral", "and $0.74$ (Mistral)", N[f"{m}.F1.nq"]["p_holm"], "{:.2f}")
 check("pooled upper", "above $0.56$", N[f"{q}.F1.pooled"]["T_boot_ci95"][1], "{:.2f}")
@@ -84,6 +84,15 @@ check("oldctl q", "AUROC $0.689$ (Qwen)", N[f"{q}.oldctl"]["a_difficulty_auroc_w
 check("oldctl m", "and $0.695$ (Mistral)", N[f"{m}.oldctl"]["a_difficulty_auroc_within_step1_correct"], "{:.3f}")
 check("oldctl range lo", "spans $0.4$ to $1.0$", N[f"{q}.oldctl"]["a_d_quantiles_step1_correct"][0], "{:.1f}")
 check("agree-greedy sd", "standard deviation $0.37$", N[f"{q}.oldctl"]["c_d_sd_within_agree_strata_weighted"], "{:.2f}")
+FC = N["F1.consensus"]
+for mm, lab in ((q, "(Qwen2.5, $n=1{,}513$)"), (m, "(Mistral, $n=336$)")):
+    x = FC[mm]
+    check(f"F1 consensus {mm}", f"${x['within_stratum_T']:.3f}$ [${x['T_boot_ci95'][0]:.3f}$, ${x['T_boot_ci95'][1]:.3f}$] {lab}", x["within_stratum_T"], "{:.3f}")
+    check(f"F1 consensus holm {mm}", "Holm-corrected $p=0.32$ for both", x["p_holm"], "{:.2f}")
+check("F1 consensus diff q", "reaches $0.980$ and", FC[q]["difficulty_auroc_overall"], "{:.3f}")
+check("F1 consensus diff m", "$0.964$ under these labels", FC[m]["difficulty_auroc_overall"], "{:.3f}")
+check("F1 consensus n q", "$n=1{,}513$", f"{FC[q]['n']:,}".replace(",", "{,}"), "{}")
+check("F1 consensus n m", "$n=336$", FC[m]["n"], "{}")
 # Part 5/6: what survives
 check("acc q s1", "($31.56\\%$ and", N[f"{q}.hyb.acc_s1"], "{:.2f}")
 check("acc q s3", "and $31.56\\%$ on Qwen", N[f"{q}.hyb.acc_s3"], "{:.2f}")

@@ -1,0 +1,46 @@
+{
+ "labels": "NQ-open judge consensus; contested pipelines dropped",
+ "B": 1000,
+ "qwen": {
+  "n": 1513,
+  "wrong_rate_s3": 0.6781229345670853,
+  "probe_auroc_overall": 0.7513679247171088,
+  "difficulty_auroc_overall": 0.9800284992655034,
+  "within_stratum_T": 0.5265280403276622,
+  "n_pairs": 7935,
+  "T_boot_ci95": [
+   0.3679413796337136,
+   0.6890951163489213
+  ],
+  "perm_null_mean": 0.49573270321361057,
+  "p_perm_one_sided": 0.32167832167832167,
+  "lr_test": {
+   "lr_stat": 1.0666692776737818,
+   "p": 0.3016989908084308,
+   "probe_coef": 0.10294755717653338,
+   "probe_se": 0.09973543120098202
+  },
+  "p_holm": 0.32167832167832167
+ },
+ "mistral": {
+  "n": 336,
+  "wrong_rate_s3": 0.4523809523809524,
+  "probe_auroc_overall": 0.5592820366132722,
+  "difficulty_auroc_overall": 0.9643521167048055,
+  "within_stratum_T": 0.609642301710731,
+  "n_pairs": 643,
+  "T_boot_ci95": [
+   0.40058731264229236,
+   0.7514647831804652
+  ],
+  "perm_null_mean": 0.5043779160186626,
+  "p_perm_one_sided": 0.15984015984015984,
+  "lr_test": {
+   "lr_stat": 0.34409784629249884,
+   "p": 0.5574733639451429,
+   "probe_coef": 0.041623432643162525,
+   "probe_se": 0.07155670808285557
+  },
+  "p_holm": 0.3196803196803197
+ }
+}
