@@ -1,0 +1,59 @@
+{
+ "prereg": "PREREG_PART3.md, Amendment 3",
+ "population": "nq_open, shared questions",
+ "B": 1000,
+ "qwen": {
+  "other_model": "mistral",
+  "n_shared": 383,
+  "n_wrong_shared": 281,
+  "T_b_other_strata": 0.6446119486320492,
+  "pairs_b": 3582,
+  "T_b_ci95": [
+   0.548448074642241,
+   0.7385515556297504
+  ],
+  "T_a_own_strata": 0.6199186991869918,
+  "pairs_a": 492,
+  "T_a_ci95": [
+   0.2916666666666667,
+   0.7912669653835239
+  ],
+  "diff_b_minus_a": 0.024693249445057353,
+  "diff_ci95": [
+   -0.16478878521393298,
+   0.3508042198066763
+  ],
+  "perm_null_mean": 0.49906644332774985,
+  "perm_null_q95": 0.5832077051926298,
+  "p_perm_one_sided": 0.000999000999000999,
+  "p_holm": 0.001998001998001998,
+  "verdict": "PROBE ADDS INFORMATION BEYOND OTHER-MODEL DIFFICULTY"
+ },
+ "mistral": {
+  "other_model": "qwen",
+  "n_shared": 383,
+  "n_wrong_shared": 216,
+  "T_b_other_strata": 0.53728362183755,
+  "pairs_b": 9012,
+  "T_b_ci95": [
+   0.45205786969351847,
+   0.6191288007071397
+  ],
+  "T_a_own_strata": 0.44362969752520626,
+  "pairs_a": 1091,
+  "T_a_ci95": [
+   0.2941080479189065,
+   0.6046289595133207
+  ],
+  "diff_b_minus_a": 0.0936539243123437,
+  "diff_ci95": [
+   -0.06156885120197948,
+   0.24787442067896157
+  ],
+  "perm_null_mean": 0.49818752774079006,
+  "perm_null_q95": 0.5779571682201509,
+  "p_perm_one_sided": 0.21678321678321677,
+  "p_holm": 0.21678321678321677,
+  "verdict": "NO EVIDENCE BEYOND OTHER-MODEL DIFFICULTY (UNDERPOWERED)"
+ }
+}
