@@ -56,3 +56,21 @@ None of these results are known yet. My expectation is that measured difficulty 
 - **Probe:** identical (concat(h_s1, h_s2) → scaler → PCA-100 → logistic). Hidden states are taken at layer 32 of 36.
 - **Decision rule:** unchanged.
 - **Not changed by this amendment:** nothing already run. The NQ-open verdicts for Qwen2.5 and Mistral (commit 40118e3) stand as reported.
+
+## Amendment 3 — a test of the other-model sensitivity (D1) (added 15 Dec 2026, before the test is run)
+The cross-model sensitivity analysis above was reported as a point estimate: within-difficulty AUROC 0.645 (Qwen2.5) and 0.537 (Mistral), on NQ-open, commit 40118e3. The Qwen2.5 value exceeds that model's primary critical value (0.605). This amendment turns the estimate into a test. The point estimates are already known; what is not yet known is their permutation null, their interval and their paired comparison with own-model strata.
+- **Population:** NQ-open questions that both Qwen2.5 and Mistral answered. That is 383 items for Qwen2.5's pipelines and 383 for Mistral's.
+- **Statistic T_b:** the within-stratum AUROC of the primary probe's out-of-fold score. The probe is fitted on the model's full NQ-open population, exactly as in the reported sensitivity estimate, with strata given by the *other* model's 10-sample difficulty, rounded to 0.1. T_b reproduces 0.645/0.537.
+- **Null:** permute the shared items' labels within other-model strata, leaving the remaining items' labels unchanged. Refit the entire probe (all 5 folds) on the full population and recompute T_b. B = 1,000. One-sided p = (1 + #{T_perm ≥ T_obs}) / (B + 1).
+- **Family:** F1c, Holm across the two models, α = 0.05.
+- **Secondary (descriptive):**
+  - T_a, the same statistic with own-model strata on the same shared items.
+  - A paired bootstrap of T_b − T_a (2,000 resamples of shared items), and bootstrap 95% CIs for T_b and T_a.
+- **Reading:**
+  - **"The probe adds information beyond other-model difficulty"** if a test survives Holm. If, in addition, T_b − T_a has a 95% CI above 0, "same-model difficulty absorbs signal that other-model difficulty leaves in".
+  - **"No evidence beyond other-model difficulty"** otherwise. This is reported with T_b's CI. A CI spanning both 0.5 and 0.6 is reported as underpowered.
+- **Qwen3-8B** is not included; the reported sensitivity estimate covered only Qwen2.5 and Mistral.
+- **Script:** artifact/code/56_d1_other_model_test.py.
+- **Not changed:** every result already reported.
+- **Timestamp:** this commit is local, like the others, and its timestamp is author-set.
+- **Disclosure:** before this commit, a dry run with B = 8 checked that the script reproduces the reported point estimates and measured its run time. That dry run also computed the descriptive bootstrap intervals; its permutation p-values (minimum 1/9) carry no information and are not used. The output file was deleted.
