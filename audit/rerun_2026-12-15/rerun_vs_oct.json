@@ -1,0 +1,15 @@
+{
+ "n": 228,
+ "excluded_unsure": 12,
+ "agree": 0.9912280701754386,
+ "kappa": 0.9823693164243736,
+ "kappa_ci95": [
+  0.9553358041227927,
+  1.0
+ ],
+ "disagreeing_ids": [
+  "A014",
+  "A041"
+ ],
+ "rule": "kappa>=0.80 -> reproducible"
+}
