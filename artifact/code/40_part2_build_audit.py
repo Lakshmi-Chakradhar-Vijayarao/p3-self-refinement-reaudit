@@ -8,7 +8,7 @@ exports a JSON) and audit/audit_key.json (the hidden mapping; not shown).
 """
 import json, random
 from pathlib import Path
-BASE = Path.home() / "Downloads/SUBMISSIONS/P3_v2"
+BASE = Path(__file__).resolve().parents[2]
 items = {i["key"]: i for i in json.load(open(Path.home() / "Downloads/SUBMISSIONS/_kaggle_push/p3-judge-items/judge_items.json"))}
 rng = random.Random(2026)
 pick = []

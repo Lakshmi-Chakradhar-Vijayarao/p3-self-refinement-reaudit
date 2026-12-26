@@ -51,7 +51,7 @@ import importlib.util
 _spec = importlib.util.spec_from_file_location("relabel", Path(__file__).with_name("02_semantic_relabel.py"))
 R = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(R)
 
-BASE = Path.home() / "Downloads/SUBMISSIONS/P3_v2"
+BASE = Path(__file__).resolve().parents[2]
 DATA, RES = BASE / "data", BASE / "artifact/results"
 RAW = Path.home() / "Desktop/papers-2026/paper3-agentic-failures/results"
 OUT = RES / "part2_label_sensitivity.json"

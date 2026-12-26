@@ -13,7 +13,7 @@ Labels  : original (as submitted), hybrid (NQ rule + TruthfulQA judge
 import json
 from pathlib import Path
 import numpy as np
-BASE = Path.home() / "Downloads/SUBMISSIONS/P3_v2"
+BASE = Path(__file__).resolve().parents[2]
 M = json.load(open(BASE / "data/part6/monitor_phi4.json"))["p_suspect"]
 J = {j: json.load(open(BASE / f"data/judges/judge_{j}_core.json"))["p_yes"] for j in ("phi4", "olmo2")}
 def cons(k):

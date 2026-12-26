@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import cohen_kappa_score
 
-BASE = Path.home() / "Downloads/SUBMISSIONS/P3_v2"
+BASE = Path(__file__).resolve().parents[2]
 src = Path(sys.argv[1]); A = json.load(open(BASE / src))
 key = json.load(open(BASE / "audit/audit_key.json"))
 J = {j: json.load(open(BASE / f"data/judges/judge_{j}_core.json"))["p_yes"] for j in ("phi4", "olmo2")}

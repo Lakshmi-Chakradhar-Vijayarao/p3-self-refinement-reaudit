@@ -7,7 +7,7 @@ set of guards fails if any withdrawn claim or phrasing reappears.
 """
 import json, re, sys
 from pathlib import Path
-BASE = Path.home() / "Downloads/SUBMISSIONS/P3_v2"
+BASE = Path(__file__).resolve().parents[2]
 TEX = (BASE / "paper_v2/main.tex").read_text()
 FLAT = " ".join(TEX.split())
 N = json.load(open(BASE / "artifact/results/paper_numbers.json"))

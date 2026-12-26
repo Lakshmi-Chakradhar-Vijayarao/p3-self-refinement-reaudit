@@ -36,7 +36,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-DATA = Path.home() / "Downloads/SUBMISSIONS/P3_v2/data"
+DATA = Path(__file__).resolve().parents[2] / "data"
 OUT = Path(__file__).resolve().parent.parent / "results" / "part1_auroc_mechanism.json"
 
 

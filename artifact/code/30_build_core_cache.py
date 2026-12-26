@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 RAW = Path.home() / "Desktop/papers-2026/paper3-agentic-failures/results"
-OUT = Path.home() / "Downloads/SUBMISSIONS/P3_v2/data"
+OUT = Path(__file__).resolve().parents[2] / "data"
 
 
 def sha1(p, chunk=1 << 22):

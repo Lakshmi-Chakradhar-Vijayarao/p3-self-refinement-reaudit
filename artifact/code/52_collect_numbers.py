@@ -7,7 +7,7 @@ The verifier (code/53) checks the paper against this file.
 """
 import json
 from pathlib import Path
-R = Path.home() / "Downloads/SUBMISSIONS/P3_v2/artifact/results"
+R = Path(__file__).resolve().parents[1] / "results"
 L = lambda f: json.load(open(R / f))
 p1, s2, ja = L("part1_auroc_mechanism.json"), L("part2_label_sensitivity.json"), L("part2_judge_agreement.json")
 au, d1, d2 = L("part2_audit_agreement_audit_ai_adjudicator.json"), L("part3_difficulty_test_nq_open.json"), L("part3_difficulty_test_secondary.json")

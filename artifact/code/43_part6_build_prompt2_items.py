@@ -1,7 +1,7 @@
 """Part 6b inputs: 250 NQ-open + 250 TruthfulQA core pipelines per model, random, seed 7."""
 import json, random
 from pathlib import Path
-BASE = Path.home() / "Downloads/SUBMISSIONS/P3_v2"
+BASE = Path(__file__).resolve().parents[2]
 OUT = Path.home() / "Downloads/SUBMISSIONS/_kaggle_push/p3-prompt2-items/prompt2_items.json"; OUT.parent.mkdir(parents=True, exist_ok=True)
 rng, items = random.Random(7), []
 for m in ("qwen", "mistral"):
